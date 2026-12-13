@@ -3,6 +3,7 @@ import {useLocale} from "next-intl";
 import {Link, usePathname} from "@/i18n/navigation";
 import {localizedPath} from "@/i18n/routing";
 import {useCopy} from "@/i18n/use-copy";
+import {fistbumpLinks} from "@/content/projects/fistbump";
 import {siteConfig} from "@/content/site/config";
 import {ThemeToggle} from "./ThemeToggle";
 import {SocialIcon} from "./SocialLinks";
@@ -23,6 +24,14 @@ export function Header() {
       <a className="header-github" href={siteConfig.social.github} target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><SocialIcon name="github"/></a>
       <ThemeToggle/>
     </div>
-    <details className="mobile-menu"><summary>{copy("Menu")}</summary><nav className="mobile-panel" aria-label={copy("Mobile navigation")}>{links}<a href={siteConfig.companyUrl}>{copy("SKatalyst AI · Private Beta")}</a><a href={siteConfig.social.github} target="_blank" rel="me noopener">GitHub</a></nav></details>
+    <details className="mobile-menu">
+      <summary>{copy("Menu")}</summary>
+      <nav className="mobile-panel" aria-label={copy("Mobile navigation")}>
+        {links}
+        <a href={fistbumpLinks.site}>Fistbump · {copy("Live now")}</a>
+        <a href={siteConfig.companyUrl}>{copy("SKatalyst AI · Private Beta")}</a>
+        <a href={siteConfig.social.github} target="_blank" rel="me noopener">GitHub</a>
+      </nav>
+    </details>
   </header>;
 }

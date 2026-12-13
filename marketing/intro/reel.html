@@ -1,116 +1,253 @@
 <!doctype html>
-<!-- Source of the homepage intro reel. Rendered frame by frame by scripts/render-reel.mjs intro (?lang=en|de|fr).
-     Every animation is paused and positioned from --t, so any frame can be drawn on demand. -->
-<html lang="en"><head><meta charset="utf-8"><title>Sinda Khenine intro reel</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<!-- Render the silent homepage film with node scripts/render-reel.mjs intro. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sinda Khenine</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=block" rel="stylesheet">
 <style>
-:root{--t:0;--a1:#ff5a1f;--a2:#ff8a1f;--a3:#ffc23d;--grad:linear-gradient(100deg,#ff6a2b,#ff9838 48%,#ffc857)}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1920px;height:1080px;overflow:hidden;background:#0b0b0c;color:#f5f3ee;font-family:"Space Grotesk",system-ui,sans-serif}
-.orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:.5}
-.o1{width:900px;height:900px;left:-240px;top:-300px;background:var(--a1);transform:translate(calc(sin(var(--t)*.35)*110px),calc(cos(var(--t)*.3)*80px))}
-.o2{width:780px;height:780px;right:-200px;top:60px;background:var(--a2);opacity:.38;transform:translate(calc(cos(var(--t)*.28)*-120px),calc(sin(var(--t)*.33)*90px))}
-.o3{width:700px;height:700px;left:620px;bottom:-380px;background:var(--a3);opacity:.3;transform:translate(calc(sin(var(--t)*.4 + 2)*140px),calc(cos(var(--t)*.25)*-60px))}
-.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:80px 80px;background-position:calc(var(--t)*-6px) calc(var(--t)*-4px);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000 20%,transparent 78%)}
-.scene{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:150px 130px 110px}
-.bar{position:absolute;left:0;bottom:0;height:8px;width:calc(var(--t)/25*100%);background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3))}
-.mark{position:absolute;left:130px;top:64px;display:flex;align-items:center;gap:16px;font-size:26px;font-weight:600;letter-spacing:-.02em;opacity:.9}
-.mark i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(100deg,#ff5a1f,#ff7a1f 55%,#ff9a2e);font:500 16px "JetBrains Mono";font-style:normal;color:#1a0b02}
-.count{position:absolute;right:130px;top:74px;font:500 20px "JetBrains Mono";letter-spacing:.14em;color:#a8a6a0}
-/* timed entrance: --s is the start time in seconds, --d the duration */
-.a{animation-duration:calc(var(--d,.9)*1s);animation-delay:calc((var(--s) - var(--t))*1s);animation-fill-mode:both;animation-play-state:paused;animation-timing-function:cubic-bezier(.22,1,.36,1)}
-.rise{animation-name:rise}.pop{animation-name:pop}.left{animation-name:left}.right{animation-name:right}.drop{animation-name:drop}.wipe{animation-name:wipe}.zoom{animation-name:zoom;animation-timing-function:linear}
-@keyframes rise{from{opacity:0;transform:translateY(70px);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
-@keyframes left{from{opacity:0;transform:translateX(-140px) rotate(-4deg)}to{opacity:1;transform:none}}
-@keyframes right{from{opacity:0;transform:perspective(1600px) translateX(220px) rotateY(-28deg)}to{opacity:1;transform:perspective(1600px) rotateY(-9deg)}}
-@keyframes drop{from{opacity:0;transform:translateY(-160px) rotate(14deg)}to{opacity:1;transform:rotate(-6deg)}}
-@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.09)}}
-.eyebrow{font:500 24px "JetBrains Mono";letter-spacing:.2em;text-transform:uppercase;color:#ff9466;margin-bottom:34px;display:flex;align-items:center;gap:18px}
-.eyebrow::before{content:"";width:54px;height:3px;background:var(--grad)}
-h1{font-size:150px;line-height:.95;letter-spacing:-.055em;font-weight:700}
-h2{font-size:118px;line-height:.98;letter-spacing:-.05em;font-weight:700}
-.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
-.sub{font-size:44px;line-height:1.25;color:#cfccc4;font-weight:500;letter-spacing:-.02em;margin-top:38px;max-width:20em}
-.chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:50px}
-.chip{padding:18px 30px;border:2px solid #ffffff30;border-radius:999px;background:#ffffff12;font-size:32px;font-weight:500;white-space:nowrap}
-.chip.hot{color:#1a0b02;border-color:transparent;background:linear-gradient(100deg,#ff5a1f,#ff7a1f 55%,#ff9a2e)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
-.frame{border-radius:36px;overflow:hidden;border:2px solid #ffffff2e;box-shadow:0 60px 140px -30px #ff5a1fb0,0 0 0 1px #0006}
-.frame img{display:block;width:100%;height:100%;object-fit:cover}
-.polaroid{width:640px;padding:22px 22px 0;background:#fff;border-radius:22px;box-shadow:0 60px 120px -30px #000c;color:#141413;justify-self:center}
-.polaroid img{display:block;width:100%;border-radius:10px}.polaroid p{font-size:34px;font-weight:500;padding:22px 8px 26px}
-.big{font-size:330px;line-height:.8;font-weight:700;letter-spacing:-.07em}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:60px}
-.card{border-radius:32px;overflow:hidden;border:2px solid #ffffff26;background:#18181a80}
-.card div.img{height:300px;overflow:hidden}.card img{display:block;width:100%;height:100%;object-fit:cover}
-.card h3{font-size:46px;letter-spacing:-.03em;padding:28px 30px 8px}.card p{font-size:27px;line-height:1.3;color:#cfccc4;padding:0 30px 30px}
-.card small{display:inline-block;margin:26px 30px 0;font:500 19px "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;color:#7df0c2}
-.book{justify-self:center;width:440px;border-radius:14px;box-shadow:0 70px 150px -30px #ff8a1fb5,0 0 0 2px #ffffff22}
-.end{display:grid;grid-template-columns:auto 1fr;gap:100px;align-items:center}
-.ring{width:520px;height:520px;border-radius:50%;padding:8px;background:conic-gradient(from calc(var(--t)*40deg),var(--a1),var(--a2),var(--a3),var(--a1));box-shadow:0 0 140px #ff5a1f90}
-.ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
-.url{margin-top:54px;font:500 34px "JetBrains Mono";letter-spacing:.06em;color:#ff9466}
-</style></head><body>
-<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div>
-<div class="mark"><i>SK</i>Sinda Khenine</div><div class="count" id="count"></div>
-
-<section class="scene" data-s="0" data-e="3.4"><div class="two">
-  <div class="polaroid a drop" style="--s:.15;--d:1.1"><img src="../../public/assets/about/sinda-childhood-computer.jpg"><p data-k="s1cap"></p></div>
-  <div><p class="eyebrow a rise" style="--s:.5" data-k="s1eye"></p><h1 class="a rise" style="--s:.75"><span data-k="s1a"></span><br><span class="g" data-k="s1b"></span></h1></div>
-</div></section>
-
-<section class="scene" data-s="3.4" data-e="6.9">
-  <p class="eyebrow a rise" style="--s:3.5" data-k="s2eye"></p>
-  <h2 class="a rise" style="--s:3.7"><span data-k="s2a"></span><br><span class="g" data-k="s2b"></span></h2>
-  <p class="sub a rise" style="--s:4.2" data-k="s2sub"></p>
-  <div class="chips"><span class="chip a pop" style="--s:4.7;--d:.6" data-k="s2c1"></span><span class="chip a pop" style="--s:4.95;--d:.6" data-k="s2c2"></span><span class="chip a pop" style="--s:5.2;--d:.6" data-k="s2c3"></span></div>
+  :root {
+    --navy: #0e192c;
+    --paper: #f8f9fc;
+    --blue: #a7ceff;
+    --cobalt: #204fc3;
+    --mint: #8adace;
+    --mat: #345998;
+    --serif: Baskerville, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--paper);
+    font: 500 54px/1.26 "Space Grotesk", Arial, sans-serif;
+    letter-spacing: -.025em;
+  }
+  section {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 104px;
+    align-items: center;
+    padding: 100px 132px;
+    overflow: hidden;
+    background: var(--navy);
+    --accent: var(--blue);
+  }
+  section[hidden] { display: none; }
+  .light {
+    background: var(--paper);
+    color: #122443;
+    --accent: var(--cobalt);
+    --mat: #ccdcfa;
+  }
+  .label {
+    display: flex;
+    gap: 26px;
+    align-items: center;
+    margin-bottom: 42px;
+    font-size: 44px;
+    color: var(--accent);
+    letter-spacing: -.01em;
+  }
+  .label::before { content: ""; width: 70px; height: 4px; background: currentColor; }
+  h1, h2 { font-size: 136px; line-height: 1.02; letter-spacing: -.062em; font-weight: 600; }
+  em { font: italic 1.1em/.98 var(--serif); color: var(--accent); letter-spacing: -.055em; }
+  .copy { max-width: 800px; margin-top: 40px; text-wrap: pretty; }
+  .photo {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 23px -23px var(--mat), 0 34px 72px #02091333;
+  }
+  img { display: block; width: 100%; }
+  .photo img { height: 100%; object-fit: cover; }
+  .print {
+    padding: 25px 25px 42px;
+    width: 718px;
+    background: #fffdf6;
+    color: #152943;
+    font: italic 52px/1.12 var(--serif);
+    box-shadow: 0 24px 60px #02091355;
+    rotate: -6deg;
+    justify-self: center;
+  }
+  figcaption { margin: 26px 8px 0; }
+  .begin h2 { font-size: 126px; }
+  html:lang(fr) .begin h2 { font-size: 92px; }
+  .engineering { grid-template-columns: 1.14fr 1fr; }
+  .engineering h2 { font-size: 96px; }
+  :lang(de) .engineering h2 { font-size: 86px; }
+  .engineering .photo { height: 580px; }
+  .engineering img { object-position: 45% 45%; }
+  .launch { background: #102441; --accent: var(--mint); }
+  .launch h2 { font-size: 164px; }
+  .launch .label::before { width: 23px; height: 23px; background: var(--mint); border-radius: 50%; }
+  .launch .domain { font: 500 44px "Space Grotesk", sans-serif; color: var(--blue); margin-top: 50px; }
+  .crew { position: relative; }
+  .crew .photo { transform: rotate(3deg); }
+  .crew .guide { position: absolute; width: 188px; bottom: -132px; left: -58px; filter: drop-shadow(0 10px 24px #02091355); }
+  .crew .daisy { width: 212px; left: auto; right: 12px; bottom: -154px; }
+  .beta h2 { font-size: 116px; white-space: nowrap; }
+  .talks { grid-template-columns: 1.18fr 1fr; }
+  .talks h2 { font-size: 98px; }
+  .talks .photo { height: 675px; }
+  .talks .copy { color: var(--blue); }
+  .book { --accent: #e9c68a; background: #102441; grid-template-columns: 1.3fr .8fr; }
+  .book img { width: 460px; justify-self: center; rotate: 5deg; box-shadow: 20px 36px 62px #03091899; }
+  .book h2 { font: 400 115px/1.02 var(--serif); letter-spacing: -.04em; }
+  .signature { grid-template-columns: .82fr 1.18fr; gap: 158px; }
+  .signature .photo { width: 632px; height: 632px; }
+  .signature h1 { font-size: 164px; }
+  .signature .copy { font-size: 48px; color: #c4d2e6; }
+  .signature .copy b { color: var(--paper); font-weight: 600; }
+  .signature .copy p + p { margin-top: 12px; }
+</style>
+</head>
+<body>
+<section class="begin" data-start="0">
+  <figure class="print"><img src="../../public/assets/about/sinda-childhood-computer.jpg"><figcaption data-text="caption"></figcaption></figure>
+  <div><h2><span data-text="begin"></span><br><em data-text="curiosity"></em></h2></div>
 </section>
-
-<section class="scene" data-s="6.9" data-e="10.6"><div class="two">
-  <div><p class="eyebrow a rise" style="--s:7" data-k="s3eye"></p><h2 class="a rise" style="--s:7.2">SKatalyst <span class="g">AI</span></h2><p class="sub a rise" style="--s:7.7" data-k="s3sub"></p><div class="chips"><span class="chip hot a pop" style="--s:8.3;--d:.6" data-k="s3c1"></span><span class="chip a pop" style="--s:8.55;--d:.6" data-k="s3c2"></span></div></div>
-  <div class="frame a right" style="--s:7.3;--d:1.3;height:560px"><img class="a zoom" style="--s:7.3;--d:3.4" src="../../public/media/skatalyst/hero.jpg"></div>
-</div></section>
-
-<section class="scene" data-s="10.6" data-e="14.2"><div class="two">
-  <div class="frame a left" style="--s:10.7;--d:1.2;height:640px"><img class="a zoom" style="--s:10.7;--d:3.6" src="../../public/media/speaking/berlin-2026-presenting.jpeg"></div>
-  <div><p class="eyebrow a rise" style="--s:10.8" data-k="s4eye"></p><div style="display:flex;align-items:flex-end;gap:36px"><span class="big g a pop" style="--s:11;--d:.8">6</span><h2 class="a rise" style="--s:11.2;font-size:84px;padding-bottom:18px" data-k="s4a"></h2></div><p class="sub a rise" style="--s:11.7">MLcon Berlin · <span data-k="munich"></span><br><span data-k="years"></span></p><div class="chips"><span class="chip a pop" style="--s:12.2;--d:.6">Context engineering</span><span class="chip a pop" style="--s:12.45;--d:.6" data-k="s4c2"></span></div></div>
-</div></section>
-
-<section class="scene" data-s="14.2" data-e="18.2">
-  <p class="eyebrow a rise" style="--s:14.3" data-k="s5eye"></p>
-  <h2 class="a rise" style="--s:14.5;font-size:100px"><span data-k="s5a"></span> <span class="g" data-k="s5b"></span></h2>
-  <div class="cards">
-    <div class="card a rise" style="--s:15"><div class="img"><img src="../../public/media/fistbump/news-tour-poster.jpg"></div><small data-k="s5t1"></small><h3>Fistbump</h3><p data-k="s5p1"></p></div>
-    <div class="card a rise" style="--s:15.3"><div class="img"><img src="../../public/media/one-person-ai-company/control-live.jpg"></div><small data-k="s5t2"></small><h3>One-Person AI Company</h3><p data-k="s5p2"></p></div>
-    <div class="card a rise" style="--s:15.6"><div class="img"><img src="../../public/media/grok-arena/hero.jpg"></div><small data-k="s5t2"></small><h3>Grok Arena</h3><p data-k="s5p3"></p></div>
+<section class="engineering light" data-start="3.3">
+  <div>
+    <p class="label" data-text="year"></p>
+    <h2><span data-text="role"></span><br><em data-text="field"></em></h2>
+  </div>
+  <figure class="photo"><img src="../../public/media/one-person-ai-company/control-live.jpg"></figure>
+</section>
+<section class="launch" data-start="6.3">
+  <div>
+    <p class="label" data-text="launch"></p>
+    <h2>Fistbump</h2>
+    <p class="copy" data-text="news"></p>
+    <p class="domain">fistbump.world</p>
+  </div>
+  <div class="crew">
+    <figure class="photo"><img src="../../public/media/fistbump/news-tour-poster.jpg"></figure>
+    <img class="guide" src="../../public/media/fistbump/astro.png">
+    <img class="guide daisy" src="../../public/media/fistbump/daisy.png">
   </div>
 </section>
-
-<section class="scene" data-s="18.2" data-e="21.3"><div class="two">
-  <div><p class="eyebrow a rise" style="--s:18.3" data-k="s6eye"></p><h2 class="a rise" style="--s:18.5">The Subconscious <span class="g">Architect</span></h2><p class="sub a rise" style="--s:19" data-k="s6sub"></p></div>
-  <img class="book a pop" style="--s:18.5;--d:1.1" src="../../public/assets/book_cover-1200.jpg">
-</div></section>
-
-<section class="scene" data-s="21.3" data-e="25.5"><div class="end">
-  <div class="ring a pop" style="--s:21.4;--d:1"><img src="../../public/assets/sinda_picture.jpeg"></div>
-  <div><h1 class="a rise" style="--s:21.7">Sinda<br><span class="g">Khenine</span></h1><p class="sub a rise" style="--s:22.3;color:#f5f3ee" data-k="s7sub"></p><p class="url a wipe" style="--s:22.9;--d:1.1">sindakhenine.com</p></div>
-</div></section>
-<div class="bar"></div>
+<section class="beta light" data-start="11">
+  <figure class="photo"><img src="../../public/media/skatalyst/dashboard.jpg"></figure>
+  <div>
+    <p class="label" data-text="beta"></p>
+    <h2>SKatalyst <em>AI</em></h2>
+    <p class="copy" data-text="data"></p>
+  </div>
+</section>
+<section class="talks" data-start="15">
+  <figure class="photo"><img src="../../public/media/speaking/berlin-2026-presenting.jpeg"></figure>
+  <div>
+    <p class="label">MLcon</p>
+    <h2 data-text="talks"></h2>
+    <p class="copy" data-text="cities"></p>
+  </div>
+</section>
+<section class="book" data-start="18.3">
+  <div>
+    <p class="label" data-text="publication"></p>
+    <h2>The Subconscious<br><em>Architect</em></h2>
+  </div>
+  <img src="../../public/assets/book_cover-1200.jpg">
+</section>
+<section class="signature" data-start="21.7">
+  <figure class="photo"><img src="../../public/assets/about/sinda-portrait-personal.jpg"></figure>
+  <div>
+    <h1>Sinda<br><em>Khenine</em></h1>
+    <div class="copy">
+      <p><b>Fistbump</b> · <span data-text="live"></span></p>
+      <p><b>SKatalyst AI</b> · <span data-text="beta"></span></p>
+    </div>
+  </div>
+</section>
 <script>
-const T={
- en:{s1cap:"Where it started.",s1eye:"Chapter one",s1a:"It started with",s1b:"curiosity.",s2eye:"Since 2017",s2a:"Senior AI, Data",s2b:"& BI Engineer",s2sub:"Turning complex data into decisions people can trust.",s2c1:"Industrial analytics",s2c2:"Machine learning",s2c3:"Enterprise data platforms",s3eye:"Founder",s3sub:"From company data to applications people can use.",s3c1:"Private beta",s3c2:"Agentic AI platform",s4eye:"On stage",s4a:"conference sessions",munich:"Munich",years:"2025 and 2026",s4c2:"Enterprise AI agents",s5eye:"Built in the open",s5a:"Products and",s5b:"experiments.",s5t1:"Live",s5t2:"Experiment",s5p1:"AI news, things to try and people to build with.",s5p2:"AI agents, one research goal, 24 hours.",s5p3:"10 agent roles. 30 MCP tools. One arena.",s6eye:"Author",s6sub:"A book on the hidden structures behind who we are. Publication in preparation.",s7sub:"Curiosity is still how I work."},
- de:{s1cap:"Hier fing alles an.",s1eye:"Kapitel eins",s1a:"Alles begann mit",s1b:"Neugier.",s2eye:"Seit 2017",s2a:"Senior-Ingenieurin",s2b:"KI, Daten & BI",s2sub:"Aus komplexen Daten werden Entscheidungen, denen man vertrauen kann.",s2c1:"Industrielle Analytik",s2c2:"Maschinelles Lernen",s2c3:"Enterprise-Datenplattformen",s3eye:"Gründerin",s3sub:"Aus Unternehmensdaten werden nutzbare Anwendungen.",s3c1:"Geschlossene Beta",s3c2:"Agentische KI-Plattform",s4eye:"Auf der Bühne",s4a:"Konferenzbeiträge",munich:"München",years:"2025 und 2026",s4c2:"KI-Agenten im Unternehmen",s5eye:"Offen entwickelt",s5a:"Produkte und",s5b:"Experimente.",s5t1:"Live",s5t2:"Experiment",s5p1:"KI-News, Ideen zum Testen und Menschen für gemeinsame Projekte.",s5p2:"KI-Agenten, ein Forschungsziel, 24 Stunden.",s5p3:"10 Agentenrollen. 30 MCP-Tools. Eine Arena.",s6eye:"Autorin",s6sub:"Ein Buch über die verborgenen Strukturen hinter dem, was uns ausmacht. Veröffentlichung in Vorbereitung.",s7sub:"Neugier prägt meine Arbeit bis heute."},
- fr:{s1cap:"Là où tout a commencé.",s1eye:"Chapitre un",s1a:"Tout a commencé par",s1b:"la curiosité.",s2eye:"Depuis 2017",s2a:"Ingénieure senior",s2b:"IA, données & BI",s2sub:"Transformer des données complexes en décisions fiables.",s2c1:"Analytique industrielle",s2c2:"Machine learning",s2c3:"Plateformes de données",s3eye:"Fondatrice",s3sub:"Des données de l’entreprise aux applications utiles.",s3c1:"Bêta privée",s3c2:"Plateforme d’IA agentique",s4eye:"Sur scène",s4a:"sessions de conférence",munich:"Munich",years:"2025 et 2026",s4c2:"Agents IA en entreprise",s5eye:"Construit au grand jour",s5a:"Produits et",s5b:"expériences.",s5t1:"En ligne",s5t2:"Expérience",s5p1:"Actualité IA, idées à essayer et personnes avec qui créer.",s5p2:"Des agents IA, un objectif de recherche, 24 heures.",s5p3:"10 rôles d’agents. 30 outils MCP. Une arène.",s6eye:"Autrice",s6sub:"Un livre sur les structures cachées derrière ce que nous sommes. Parution en préparation.",s7sub:"La curiosité guide toujours mon travail."}
-};
-const lang=new URLSearchParams(location.search).get("lang")||"en";document.documentElement.lang=lang;
-document.querySelectorAll("[data-k]").forEach(el=>{el.textContent=T[lang][el.dataset.k]});
-const scenes=[...document.querySelectorAll(".scene")];
-window.render=t=>{
-  document.documentElement.style.setProperty("--t",t);
-  scenes.forEach((scene,i)=>{const s=+scene.dataset.s,e=+scene.dataset.e,on=t>=s&&t<e;scene.style.display=on?"flex":"none";
-    if(on){scene.style.opacity=Math.min(1,(e-t)/.4);scene.style.transform=`scale(${1+Math.max(0,.4-(e-t))*.12})`;document.getElementById("count").textContent=`0${i+1} / 0${scenes.length}`}});
-};
-render(+(new URLSearchParams(location.search).get("t")||0));
-</script></body></html>
+  const translations = {
+    en: {
+      caption: "Sinda Khenine",
+      begin: "It started with",
+      curiosity: "curiosity.",
+      year: "Working with data since 2017",
+      role: "Senior AI, Data",
+      field: "& BI Engineer",
+      launch: "I launched",
+      news: "Follow AI news, try community apps and find a hackathon.",
+      live: "Live now",
+      beta: "Private beta",
+      data: "I’m building software that turns company data into apps and dashboards.",
+      talks: "Six conference talks",
+      cities: "Berlin and Munich",
+      publication: "My first book · 2027"
+    },
+    de: {
+      caption: "Sinda Khenine",
+      begin: "Alles begann",
+      curiosity: "mit Neugier.",
+      year: "Seit 2017 arbeite ich mit Daten",
+      role: "Senior-Ingenieurin",
+      field: "für KI, Daten & BI",
+      launch: "Jetzt online",
+      news: "Lies KI-News, teste Community-Apps und finde einen Hackathon.",
+      live: "Online",
+      beta: "Geschlossene Beta",
+      data: "Ich entwickle Software, die aus Unternehmensdaten Apps und Dashboards erstellt.",
+      talks: "Sechs Vorträge",
+      cities: "Berlin und München",
+      publication: "Mein erstes Buch · 2027"
+    },
+    fr: {
+      caption: "Sinda Khenine",
+      begin: "Tout a commencé",
+      curiosity: "par la curiosité.",
+      year: "Dans la data depuis 2017",
+      role: "Ingénieure senior",
+      field: "IA, données et BI",
+      launch: "J’ai lancé",
+      news: "Suivez l’actualité IA, testez les applis de la communauté et trouvez un hackathon.",
+      live: "En ligne",
+      beta: "Bêta privée",
+      data: "Je développe un logiciel qui transforme les données d’entreprise en applications et en tableaux de bord.",
+      talks: "Six conférences",
+      cities: "Berlin et Munich",
+      publication: "Mon premier livre · 2027"
+    }
+  };
+  const params = new URLSearchParams(location.search);
+  const lang = params.get("lang") || "en";
+  document.documentElement.lang = lang;
+  for (const element of document.querySelectorAll("[data-text]")) {
+    element.textContent = translations[lang][element.dataset.text];
+  }
+  const scenes = [...document.querySelectorAll("section")];
+  const clamp = value => Math.max(0, Math.min(1, value));
+
+  // Compose each frame from its timestamp so exporting and scrubbing agree.
+  window.render = time => {
+    for (const [index, scene] of scenes.entries()) {
+      const elapsed = time - Number(scene.dataset.start);
+      const duration = Number(scenes[index + 1]?.dataset.start || 25) - Number(scene.dataset.start);
+      scene.hidden = elapsed < 0 || elapsed >= duration + .32;
+      if (scene.hidden) continue;
+      const progress = clamp(elapsed / duration);
+      const entrance = index === 0 ? 1 : clamp(elapsed / .32);
+      scene.style.opacity = entrance * entrance * (3 - 2 * entrance);
+      for (const [side, item] of [...scene.children].entries()) {
+        const offset = (1 - clamp(elapsed / .65)) ** 3;
+        item.style.transform = "translateY(" + offset * (side ? 48 : -38) + "px)";
+      }
+      const photo = scene.querySelector(".photo img");
+      if (photo) photo.style.transform = "scale(" + (1 + progress * .045) + ")";
+      for (const [i, guide] of [...scene.querySelectorAll(".guide")].entries()) {
+        const lift = (1 - clamp((elapsed - .18 * i) / .7)) ** 3;
+        guide.style.transform = "translateY(" + (lift * 95 + Math.sin(elapsed * 2.8 + i) * 9) + "px)";
+      }
+    }
+  };
+  render(Number(params.get("t") || 0));
+</script>
+</body>
+</html>

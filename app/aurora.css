@@ -87,7 +87,18 @@ html[data-scrolled] .site-header.shell { box-shadow: 0 12px 24px -24px #0e203c66
 .mobile-menu summary{list-style:none;cursor:pointer;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:.86rem;font-weight:600}
 .mobile-menu summary::-webkit-details-marker{display:none}
 .mobile-menu[open] summary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.site-header .mobile-panel{top:calc(100% + 10px);right:14px;gap:4px;padding:12px;min-width:250px;border-radius:var(--radius);background:var(--paper);box-shadow:var(--shadow)}
+.site-header .mobile-panel {
+  top: calc(100% + 10px);
+  right: 14px;
+  min-width: 250px;
+  max-height: calc(100dvh - 145px);
+  overflow-y: auto;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
 .site-header .mobile-panel a{padding:11px 14px;border-radius:12px}
 .site-header .mobile-panel a:hover,.site-header .mobile-panel a[aria-current="page"]{background:color-mix(in srgb,var(--copper) 12%,transparent)}
 @media(max-width:600px){

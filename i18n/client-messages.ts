@@ -2,7 +2,7 @@ import {copyKey, type CopyMessages} from "./copy";
 // Interactive UI needs only this small subset; case-study prose stays on the server.
 export const clientCopy = [
   "Home", "About", "Projects", "Speaking", "Writing", "Book", "Resume", "Contact",
-  "Primary navigation", "Language", "Mobile navigation", "Menu", "SKatalyst AI · Private Beta",
+  "Primary navigation", "Language", "Mobile navigation", "Menu", "Live now", "SKatalyst AI · Private Beta",
   "Switch to light mode", "Switch to dark mode", "Name", "Email", "Subject", "Message", "Website",
   "Sending...", "Send Message", "Message received.", "Your message has been sent.",
   "The request could not be read.", "Please reload the page and try again.",
