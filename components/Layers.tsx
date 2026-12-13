@@ -12,7 +12,7 @@ const layers = [
   ["Facade", "The self shown outside"],
 ] as const;
 
-export function Layers() {
+export function Layers({questions}: {questions: string[]}) {
   const copy = useCopy();
 
   const [active, setActive] = useState(0);
@@ -21,7 +21,7 @@ export function Layers() {
     <div className="blueprint-visual">
       <div className="blueprint-house" role="group" aria-label={copy("Living Blueprint layers")}>
         {layers.map(([name, description], index) => (
-          <button className={`blueprint-layer blueprint-layer-${index + 1}`} aria-pressed={active === index} onClick={() => setActive(index)} key={name}>
+          <button type="button" className={`blueprint-layer blueprint-layer-${index + 1}`} aria-pressed={active === index} onClick={() => setActive(index)} key={name}>
             <span>{copy(String(index + 1).padStart(2, "0"))}</span>
             <strong>{copy(name)}</strong>
             <small>{copy(description)}</small>
@@ -30,7 +30,7 @@ export function Layers() {
       </div>
       <div className="blueprint-caption" aria-live="polite">
         <span>{copy(String(active + 1).padStart(2, "0"))}</span>
-        <p><strong>{copy(layers[active][0])}</strong>{copy(layers[active][1])}</p>
+        <p>{questions[active]}</p>
       </div>
     </div>
   );

@@ -1,0 +1,71 @@
+{
+  "en": {
+    "opening": "“You are good\nat your life.”",
+    "home": "Do you feel at home in it?",
+    "question": "Where did you learn\nto say yes before\nyou knew what\nyou wanted?",
+    "first": "“You never chose\nthis house.",
+    "last": "But you are the only one who can hold the pencil now.”",
+    "credit": "Sinda Khenine, Introduction",
+    "release": "Coming 2027",
+    "watch": "Watch the film",
+    "transcript": "Read the film text",
+    "lead": "Before you",
+    "emphasis": "enter",
+    "scene": "A colleague sends a short message. Hours later, you’re still rewriting your reply in your head.",
+    "explore": "Explore the five layers",
+    "instructions": "Choose a part of the house. Each one raises a question about a habit you may have learned at home.",
+    "questions": [
+      "Which rule from your childhood do you still follow, even when nobody is watching?",
+      "What do you believe would happen if you disappointed someone?",
+      "When a message makes you tense, what do you do before you’ve even thought about it?",
+      "Where do you find it easiest to say no? Where is it hardest?",
+      "What would someone who knows you only through your work be surprised to learn?"
+    ]
+  },
+  "de": {
+    "opening": "„Du hast dein Leben\nim Griff.“",
+    "home": "Fühlst du dich darin zu Hause?",
+    "question": "Wo hast du gelernt, Ja zu sagen, bevor du weißt, was du willst?",
+    "first": "„Du hast dir dieses Haus nicht ausgesucht.",
+    "last": "Aber nur du kannst jetzt den Stift in die Hand nehmen.“",
+    "credit": "Sinda Khenine, Einleitung",
+    "release": "Erscheint 2027",
+    "watch": "Film ansehen",
+    "transcript": "Filmtext lesen",
+    "lead": "Bevor du",
+    "emphasis": "eintrittst",
+    "scene": "Eine kurze Nachricht aus dem Büro. Stunden später formulierst du im Kopf immer noch deine Antwort um.",
+    "explore": "Die fünf Ebenen erkunden",
+    "instructions": "Wähle einen Teil des Hauses. Jede Ebene stellt dir eine Frage zu einer Gewohnheit, die du vielleicht zu Hause gelernt hast.",
+    "questions": [
+      "Welche Regel aus deiner Kindheit befolgst du noch, selbst wenn niemand zuschaut?",
+      "Was glaubst du, würde passieren, wenn du jemanden enttäuschst?",
+      "Wenn dich eine Nachricht nervös macht, was tust du, noch bevor du darüber nachdenkst?",
+      "Wo fällt es dir leicht, Nein zu sagen? Wo am schwersten?",
+      "Was würde jemanden überraschen, der dich nur aus dem Berufsleben kennt?"
+    ]
+  },
+  "fr": {
+    "opening": "« Vous savez mener\nvotre vie. »",
+    "home": "Vous y sentez-vous chez vous ?",
+    "question": "Où avez-vous appris\nà dire oui avant même\nde savoir ce que\nvous vouliez ?",
+    "first": "« Vous n’avez pas choisi cette maison.",
+    "last": "Mais vous seul pouvez maintenant tenir le crayon. »",
+    "credit": "Sinda Khenine, Introduction",
+    "release": "À paraître en 2027",
+    "watch": "Voir le film",
+    "transcript": "Lire le texte du film",
+    "lead": "Avant",
+    "emphasis": "d’entrer",
+    "scene": "Un collègue vous envoie un bref message. Des heures plus tard, vous reformulez encore votre réponse dans votre tête.",
+    "explore": "Explorer les cinq niveaux",
+    "instructions": "Choisissez une partie de la maison. Chaque niveau vous invite à réfléchir à une habitude que vous avez peut-être acquise chez vous.",
+    "questions": [
+      "Quelle règle de votre enfance suivez-vous encore, même quand personne ne vous regarde ?",
+      "Que pensez-vous qu’il se passerait si vous déceviez quelqu’un ?",
+      "Quand un message vous met sous tension, quel est votre premier réflexe ?",
+      "Où vous est-il le plus facile de dire non ? Et le plus difficile ?",
+      "Qu’est-ce qui surprendrait quelqu’un qui ne vous connaît que par votre travail ?"
+    ]
+  }
+}

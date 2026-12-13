@@ -1,10 +1,11 @@
 import {getCopy} from "@/i18n/server";
+import film from "@/content/book/film.json";
 import {BookExperience} from "./BookExperience";
 
 export function BookFeature({locale, standalone = false}: {locale: string; standalone?: boolean}) {
   const copy = getCopy(locale);
   const labels = {
-    title: "The Subconscious Architect",
+    watch: film[locale === "fr" || locale === "de" ? locale : "en"].watch,
     eyebrow: copy("A book by Sinda Khenine"),
     invitation: copy("What if the life you built no longer feels like yours?"),
     description: copy("I wrote this book to understand why we keep repeating patterns we want to change. It begins with a house, and the things we never thought to question about it."),

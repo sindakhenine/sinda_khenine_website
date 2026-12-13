@@ -7,7 +7,7 @@ import {Link} from "@/i18n/navigation";
 import styles from "./book.module.css";
 
 type Labels = {
-  title: string; eyebrow: string; invitation: string; description: string;
+  watch: string; eyebrow: string; invitation: string; description: string;
   open: string; coverAction: string; coverAlt: string; more: string; status: string;
   caption: string; previewTitle: string; close: string; previous: string; next: string;
   finish: string; navigation: string; previewNote: string; parts: string[];
@@ -84,7 +84,7 @@ export function BookExperience({labels, standalone = false}: {labels: Labels; st
           </div>
           <div className={styles.featureCopy} data-reveal>
             <p className={styles.overline}>{labels.blueprintTitle}</p>
-            <Heading className={styles.title}>{labels.title}</Heading>
+            <Heading className={styles.title}>The Subconscious <em>Architect</em></Heading>
             <p className={styles.invitation}>{labels.invitation}</p>
             <p className={styles.description}>{labels.description}</p>
             <div className={styles.featureActions}>
@@ -92,11 +92,19 @@ export function BookExperience({labels, standalone = false}: {labels: Labels; st
                 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><path d="M12 5v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2V4Z" stroke="currentColor" strokeWidth="1.2"/></svg>
                 {labels.open}<span aria-hidden="true">↗</span>
               </button>
-              <Link className={styles.storyLink} href={standalone ? "#about-the-author" : "/book"}>{labels.more} <span aria-hidden="true">→</span></Link>
+              <Link className={styles.watchLink} href={standalone ? "#book-teaser" : "/book#book-teaser"}>
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.45" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor" stroke="none"/>
+                </svg>
+                {labels.watch} <time dateTime="PT26S">0:26</time>
+              </Link>
             </div>
           </div>
         </div>
-        <div className={styles.featureFoot} aria-hidden="true"><span>Sinda Khenine</span><span>THE SUBCONSCIOUS ARCHITECT</span><span>01 / 05</span></div>
+        <div className={styles.featureFoot}>
+          <span>Sinda Khenine</span>
+          <Link className={styles.storyLink} href={standalone ? "#about-the-author" : "/book"}>{labels.more} <span aria-hidden="true">→</span></Link>
+        </div>
       </div>
     </Wrapper>
     <dialog ref={dialog} className={styles.dialog} aria-labelledby={titleId} onClose={() => setOpen(false)}
