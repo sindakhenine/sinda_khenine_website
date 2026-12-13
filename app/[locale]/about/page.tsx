@@ -28,22 +28,22 @@ const chapters = [
 const beyond = [
   {
     name: "Speaking",
-    title: "Sharing what I learn",
+    title: "MLcon Berlin and Munich",
     note: "ML Conference talks on document understanding, context engineering and reliable AI agents.",
     href: "/speaking",
     link: "Explore my talks",
   },
   {
     name: "Writing",
-    title: "Thinking on the page",
-    note: "Notes and articles on data, AI and the questions that come up while building.",
+    title: "Context engineering",
+    note: "My VibeKode article looks at how an agent picks the right document and checks whether it’s still current.",
     href: "/writing",
     link: "Explore my writing",
   },
   {
     name: "The book",
     title: "The Subconscious Architect",
-    note: "My book explores the patterns behind human behaviour and identity. Currently in publication preparation.",
+    note: "I wrote about the habits we pick up at home and carry into adult life. Publication is planned for 2027.",
     href: "/book",
     link: "Discover the book",
   },
@@ -101,7 +101,7 @@ export default async function About({params}: {params: Promise<{locale: string}>
       <div className="shell ab-work-grid">
         <div className="ab-now">
           <p className="ab-eyebrow">{copy("What I’m working on")}</p>
-          <h2 id="about-work-title">{copy("Still curious.")}<br />{copy("Still building.")}</h2>
+          <h2 id="about-work-title">{copy("How I work with AI agents")}</h2>
           <p>{copy("Today, I’m building SKatalyst AI and experimenting with agent-based systems: how to give agents useful context, coordinate their work and know when a person needs to step in.")}</p>
           <p>{copy("I also code with frontier AI coding agents, testing how they fit into the everyday work of building software.")}</p>
           <div className="actions"><Link className="button primary" href="/projects">{copy("Explore my projects ")}<span aria-hidden="true">↗</span></Link></div>
@@ -119,8 +119,7 @@ export default async function About({params}: {params: Promise<{locale: string}>
 
     <section className="ab-section ab-beyond" aria-labelledby="about-beyond-title">
       <div className="shell">
-        <p className="ab-eyebrow">{copy("Beyond the code")}</p>
-        <h2 id="about-beyond-title">{copy("A few other parts of me.")}</h2>
+        <h2 id="about-beyond-title">{copy("Talks, articles and my first book")}</h2>
         <div className="ab-beyond-grid">{beyond.map(item => <article key={item.name}>
           <p className="ab-mini">{copy(item.name)}</p>
           <h3>{copy(item.title)}</h3>

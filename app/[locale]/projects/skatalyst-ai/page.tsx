@@ -80,11 +80,11 @@ return <div className="sk-page">
         <Link className="sk-back" href="/projects">{copy("← All projects")}</Link>
         <p className="sk-eyebrow">{copy("Project 01 · Agentic AI · Data Intelligence · Application Generation · AI Engineering")}</p>
         <h1 id="sk-title">{copy("SKatalyst AI")}</h1>
-        <p className="sk-statement">{copy("Turn organizational data into context, and context into software.")}</p>
-        <p className="sk-lede">{copy("Organizations already have enormous amounts of useful data, but it is fragmented across files, databases, cloud storage, documents, reports and internal systems. SKatalyst AI is an attempt to build the layer between that raw organizational data and the software people actually need.")}</p>
-        <p className="sk-text">{copy("Instead of beginning with an application and manually wiring data into it, SKatalyst begins with the organization’s existing information. It ingests it. Understands it. Structures it. Builds context around it. Then uses that structured understanding to generate useful applications.")}</p>
+        <p className="sk-statement">{copy("Build a dashboard from the data your team already has.")}</p>
+        <p className="sk-lede">{copy("Take a retailer with orders in one database and a product list in a spreadsheet. To report sales by category, you first need to know which records belong together.")}</p>
+        <p className="sk-text">{copy("SKatalyst AI proposes those links for review. Once you approve them, it generates the application and checks its figures against the source data.")}</p>
         <div className="actions"><TrackedLink className="button primary sk-button" href="https://skatalystai.com" eventName="skatalyst_link_clicked" target="_blank" rel="noreferrer">{copy("View Product")}</TrackedLink><a className="button sk-button-ghost" href={copy.href("#architecture")}>{copy("See Architecture")}</a></div>
-        <dl className="sk-hero-meta"><div><dt>{copy("Status")}</dt><dd>{copy("Private beta, Sep 2026")}</dd></div><div><dt>{copy("Role")}</dt><dd>{copy("Founder, product, architecture, engineering")}</dd></div><div><dt>{copy("Since")}</dt><dd>2025</dd></div></dl>
+        <dl className="sk-hero-meta"><div><dt>{copy("Status")}</dt><dd>{copy("Private beta")}</dd></div><div><dt>{copy("Role")}</dt><dd>{copy("Founder, product, architecture, engineering")}</dd></div><div><dt>{copy("Since")}</dt><dd>2025</dd></div></dl>
       </div>
       <ProductFrame className="sk-hero-frame" src={`${M}/hero.jpg`} alt={copy("SKatalyst AI recommending a SQL + Blob architecture at 95% confidence from a detected inventory of three tables, with a data transformation preview.")} width={1980} height={1320} label={copy("app.skatalystai.com · Data Organization & Architecture")} sizes="(max-width: 1000px) 100vw, 60vw" priority/>
     </div>
@@ -131,7 +131,7 @@ return <div className="sk-page">
           <h2 id="sk-context-title">{copy("From files to organizational context")}</h2>
           <p className="sk-lede">{copy("Each run reads the source data and builds structured context that can be inspected and reused.")}</p>
           <p>{copy("A read-only scan produces an inventory the user approves. A structuring plan proposes entities, a schema and a folder taxonomy. An architecture recommendation explains its confidence and what was excluded from the estimate. KPI discovery only offers metrics the data can compute. Every step is stored in PostgreSQL with lineage back to the source files, and the context a run used is frozen and hashed at start so it can be reconstructed later.")}</p>
-          <blockquote className="sk-pull"><p>{copy("The LLM should not be the database.")}</p><footer>{copy("The model interprets. The resulting understanding lives in structured, persistent tables, so organizational knowledge is not rebuilt from scratch on every prompt.")}</footer></blockquote>
+          <blockquote className="sk-pull"><p>{copy("The LLM should not be the database.")}</p><footer>{copy("SKatalyst AI saves the links between tables and the definitions of metrics, so the next query uses the same definitions.")}</footer></blockquote>
         </div>
         <ol className="sk-chain" aria-label={copy("Context pipeline")}>{contextChain.map((c,i)=><li key={c}><span>{copy(String(i+1).padStart(2,"0"))}</span>{copy(c)}</li>)}</ol>
       </div>
@@ -282,7 +282,7 @@ return <div className="sk-page">
         <h3>{copy("Founder / Product / AI Architecture / Engineering")}</h3>
         <p>{copy("I have been designing and building SKatalyst AI end to end: the product concept, the system architecture, the data and context model, the AI workflows and their non-AI fallbacks, application generation, the validation architecture and the product UX.")}</p>
         <ul><li>{copy("Product concept and positioning")}</li><li>{copy("System architecture and tenancy model")}</li><li>{copy("Data and context model")}</li><li>{copy("AI workflows and BYOK design")}</li><li>{copy("Application generation")}</li><li>{copy("Validation architecture")}</li><li>{copy("Product UX and onboarding")}</li></ul>
-        <p className="sk-caption">{copy("Screenshots on this page are from the product running locally on synthetic sample data (a retail dataset of customers, orders and products). Private beta; no customer, revenue or scale claims are made.")}</p>
+        <p className="sk-caption">{copy("I took these screenshots during a local test with fictional customers, products and orders.")}</p>
       </aside>
     </div>
   </section>

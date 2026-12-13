@@ -7,4 +7,4 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
 
 export default async function Contact({params}: {params: Promise<{locale: string}>}){
   const {locale} = await params; setRequestLocale(locale); const copy = getCopy(locale);
-return <div className="plain-surface contact-page"><div className="shell page-wrap narrow page-hero-utility"><h1>{copy("Start with the problem.")}</h1><p className="lede">{copy("Have a speaking, writing, research, or collaboration inquiry? Send me a message.")}</p><ContactForm/><p className="contact-fallback">{copy("Or email ")}<a href={copy.href("mailto:founder@skatalystai.com")}>{copy("founder@skatalystai.com")}</a>.</p></div></div>}
+return <div className="plain-surface contact-page"><div className="shell page-wrap narrow page-hero-utility"><h1>{copy("Contact me")}</h1><p className="lede">{copy("Tell me about your project or event. For speaking invitations, please include the date and audience.")}</p><ContactForm/><p className="contact-fallback">{copy("Or email ")}<a href={copy.href("mailto:founder@skatalystai.com")}>{copy("founder@skatalystai.com")}</a>.</p></div></div>}

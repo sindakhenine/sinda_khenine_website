@@ -74,8 +74,8 @@ return <div className="ga-page">
       <Link className="ga-back" href="/projects">{copy("← All projects")}</Link>
       <p className="ga-eyebrow">{copy("Project 04 · Multi-Agent Systems · Grok Bot · MCP · AI Agents · Simulation · Experimental Interface")}</p>
       <h1 id="ga-title">{copy("Grok Arena")}</h1>
-      <p className="ga-statement">{copy("Ten agents. One world. Different objectives.")}</p>
-      <p className="ga-lede">{copy("Grok Arena is a multi-agent experiment that gives autonomous AI agents roles, constrained capabilities and a shared environment where their decisions can be observed as actions rather than hidden inside a conversation.")}</p>
+      <p className="ga-statement">{copy("How do you referee a match between AI agents?")}</p>
+      <p className="ga-lede">{copy("Four agents play the match. Six others run it. One can propose a rule change, but only the judge can approve it, and every decision goes into the match log.")}</p>
       <dl className="ga-hero-stats"><div><dt>4</dt><dd>{copy("Players")}</dd></div><div><dt>6</dt><dd>{copy("System agents")}</dd></div><div><dt>1</dt><dd>{copy("Shared arena")}</dd></div></dl>
       <div className="actions"><WatchDemoButton className="button primary ga-button">{copy("Enter the Arena ↓")}</WatchDemoButton><a className="button ga-button-ghost" href={copy.href("#architecture")}>{copy("See the Architecture")}</a></div>
     </div>
@@ -226,7 +226,7 @@ return <div className="ga-page">
     <div className="shell">
       <p className="ga-index">{copy("12 · Observability")}</p>
       <h2 id="ga-o-title">{copy("Tracing changes back to agent actions.")}</h2>
-      <p className="ga-lede">{copy("Nothing on this page shows a model’s hidden reasoning. What the arena records is what an observer can legitimately see: chosen actions with a public reason, turn events, state transitions, tool calls, validation outcomes, interventions, scores and timeouts.")}</p>
+      <p className="ga-lede">{copy("For each turn, the log shows the chosen action, the reason the agent gave, the tools it called and how the match changed. It also records rejected moves and timeouts.")}</p>
       <div className="ga-obs-grid">
         <figure className="ga-frame"><div className="ga-frame-bar"><span>{copy("Live event stream · player stats · difficulty analysis")}</span></div><Image src={`${M}/bottom-row.jpg`} alt={copy("Bottom row of the control room: live event stream with actions such as Beta collect and Alpha attack Gamma, player stats with score, energy and resources per robot, and the difficulty analysis chart.")} width={2112} height={340} sizes="100vw" loading="lazy"/></figure>
         <ul className="ga-facts"><li><strong>{copy("Event log.")}</strong> {copy(" 33 typed events on a pub/sub bus; the feed keeps the last 60.")}</li><li><strong>{copy("Telemetry.")}</strong> {copy(" Twelve computed fields: action distribution, attack usage, predictability, action diversity, score spread, leader advantage, resource distribution, difficulty history, repetition, resource and alliance concentration, adaptation rate. Served to Difficulty and Judge.")}</li><li><strong>{copy("Audit trail.")}</strong> {copy(" Every MCP call with agent, tool, turn, accepted flag and latency (500 in memory, 200 persisted), surfaced in the LAB.")}</li><li><strong>{copy("Replay recorder.")}</strong> {copy(" Captures validated engine events (cap 5,000) and can re-emit them at any speed without touching the engine or any provider. The viewer is not shipped.")}</li><li><strong>{copy("Honest gap.")}</strong> {copy(" Logs go to stdout and no run log from the live experiments was preserved.")}</li></ul>
@@ -284,7 +284,7 @@ return <div className="ga-page">
       <p className="ga-index">{copy("Truth table")}</p>
       <h2 id="ga-t-title">{copy("Layer by layer.")}</h2>
       <table className="ga-table"><thead><tr><th>{copy("Layer")}</th><th>{copy("Status")}</th><th>{copy("Evidence")}</th></tr></thead><tbody>{truth.map(t=><tr key={t.layer}><th scope="row">{copy(t.layer)}</th><td data-s={t.status.split(" ")[0]}>{copy(t.status)}</td><td>{copy(t.d)}</td></tr>)}</tbody></table>
-      <p className="ga-caption">{copy("BUILT: exists and works locally. CONNECTED: communicated with the external Grok system. DEMONSTRATED: run end to end and observed. EXPERIMENTAL: partial, scaffolded or unstable. All credentials, secrets and tunnel addresses were excluded from this page and its media.")}</p>
+      <p className="ga-caption">{copy("Built means it works locally. Connected means it exchanged data with Grok. I marked a feature as demonstrated when I saw it run from start to finish, and experimental when it was incomplete or unstable.")}</p>
     </div>
   </section>
 

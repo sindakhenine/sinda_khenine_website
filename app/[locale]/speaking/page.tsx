@@ -26,7 +26,7 @@ export default async function Speaking({params}: {params: Promise<{locale: strin
     <section className={styles.berlin} id="berlin-2026" aria-labelledby="berlin-title"><div className="shell">
       <header className={styles.featureHead}>
         <div><p className="eyebrow">{copy("Latest talks · AI Native Week")}</p><h2 id="berlin-title">MLcon Berlin 2026</h2></div>
-        <div><time dateTime="2026-11-19">{date.format(new Date("2026-11-19T12:00:00Z"))}</time><p>{copy("Two sessions on building reliable context and giving enterprise agents the boundaries to act.")}</p></div>
+        <div><time dateTime="2026-11-19">{date.format(new Date("2026-11-19T12:00:00Z"))}</time><p>{copy("I spoke about choosing which documents an agent can read and deciding when it needs permission to act.")}</p></div>
       </header>
       <div className={styles.gallery}>{berlinPhotos.map((photo,index) => <a key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" className={index === 0 ? styles.mainPhoto : styles.smallPhoto}>
         <Image src={photo.src} alt={copy(photo.alt)} width={photo.width} height={photo.height} sizes={index === 0 ? "(max-width: 700px) 100vw, 65vw" : "(max-width: 700px) 50vw, 33vw"} priority={index === 0}/><span aria-hidden="true">↗</span>

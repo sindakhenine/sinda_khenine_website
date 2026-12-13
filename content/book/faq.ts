@@ -5,7 +5,7 @@ export const bookFaq = [
   },
   {
     "question": "Who is it for?",
-    "answer": "Readers who function capably but notice that some reactions, rules or habits belong to an older situation."
+    "answer": "Anyone who has ever wondered why they still follow a rule they learned as a child."
   },
   {
     "question": "What is the Living Blueprint?",
@@ -29,7 +29,7 @@ export const bookFaq = [
   },
   {
     "question": "Where can I buy it?",
-    "answer": "The book is in publication preparation. For publication inquiries, email founder@skatalystai.com."
+    "answer": "Publication is planned for 2027. For release information, email founder@skatalystai.com."
   },
   {
     "question": "Is there a workbook?",
@@ -37,7 +37,7 @@ export const bookFaq = [
   },
   {
     "question": "Do exercises need special tools?",
-    "answer": "No special tools are expected; a notebook and pen are sufficient for the manuscript exercises."
+    "answer": "A notebook and pen are enough."
   },
   {
     "question": "How can I contact the author?",

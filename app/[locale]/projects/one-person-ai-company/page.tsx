@@ -100,8 +100,8 @@ export default async function Page({params}: {params: Promise<{locale: string}>}
     <Link className="op-back" href="/projects">{copy("← All projects")}</Link>
     <p className="op-index">{copy("02 · Agent orchestration experiment · August 2026")}</p>
     <h1>{copy("One-Person AI Company")}</h1>
-    <p className="op-statement">{copy("What if one person could delegate work to an entire AI organization?")}</p>
-    <p className="op-lede">{copy("Not a prompt, an objective. I gave an AI manager a real business question about a public marketplace, gave it an AI researcher, an accountant made of deterministic code and a memory made of PostgreSQL, and let the company run for 24 hours while I watched from a control room. This page is what actually happened, with the numbers from the run record.")}</p>
+    <p className="op-statement">{copy("How much research could two agents finish in 24 hours?")}</p>
+    <p className="op-lede">{copy("I gave OpenClaw and Grok Bot 24 hours to find out what companies get for paying to rank higher on a marketplace. I wrote the code that checked their numbers and logged each decision in PostgreSQL.")}</p>
     <div className="actions"><WatchDemoButton className="button primary op-button">{copy("Watch the Experiment ↓")}</WatchDemoButton><a className="button op-button-ghost" href={copy.href("#how")}>{copy("See How It Worked")}</a></div>
     <dl className="op-hero-status"><div><dt>{copy("Official run")}</dt><dd>{copy("24 h")}</dd></div><div><dt>{copy("Roles")}</dt><dd>{copy("2 AI + code + 1 human")}</dd></div><div><dt>{copy("Events persisted")}</dt><dd>465</dd></div><div><dt>{copy("Human corrections")}</dt><dd>3</dd></div></dl>
     <div className="op-hero-media"><Shot src="control-live.jpg" w={3200} h={2000} path="/control/live · LIVE COMPANY" alt={copy("The live control room: run clock and budget, live topology graph, agent cards and the event stream for the official run")} sizes="(max-width:900px) 100vw, 1200px" priority cap={copy("The real control room, rendered from the official run record: clock and budget, live topology, agent cards, event stream.")}/></div>
@@ -287,15 +287,14 @@ export default async function Page({params}: {params: Promise<{locale: string}>}
 
   <section className="op-section" id="article"><div className="shell">
     <p className="op-index">{copy("14 · Behind the experiment")}</p>
-    <h2>{copy("The write-up: what I gave the company, and what it gave back.")}</h2>
+    <h2>{copy("What did a higher ranking buy?")}</h2>
     <div className="op-two"><div>
-      <p className="op-lede">{copy("The working title of the article is “I Tried to Build a One-Person AI Company With Grok Bot + OpenClaw. Here’s What Actually Happened.” It is a local draft; there is no public link yet, so none is offered here.")}</p>
       <ul className="op-facts">
         <li>{copy("The business question: on a public pay-to-rank marketplace, is attention worth what companies pay for it? The measurable half (gross volume, distribution, cost per click) went to deterministic code. The unmeasurable half (what happened after the click) went to the researcher.")}</li>
         <li>{copy("Findings the company returned: about $182K in gross bids across 1,140 companies; the top 1 percent of spenders accounted for roughly 61 percent of spend; a 200x spread in cost per click across categories; visible audience mismatch; and commercial ROI marked UNKNOWN, because no company-credited outcome could be found publicly.")}</li>
         <li>{copy("The agents continued reasoning overnight, but every fresh market observation still required me.")}</li>
       </ul>
-    </div><Shot src="grok-researcher-chat.jpg" w={1532} h={1560} path="Grok Bot · Outbid Researcher" alt={copy("Grok Bot conversation as the Outbid Researcher, reporting on public companies with no private data")} sizes="(max-width:900px) 100vw, 480px" cap={copy("The researcher at work in Grok Bot. Public companies only; nothing private in the frame.")}/></div>
+    </div><Shot src="grok-researcher-chat.jpg" w={1532} h={1560} path="Grok Bot · Outbid Researcher" alt={copy("Grok Bot conversation as the Outbid Researcher, reporting on public companies with no private data")} sizes="(max-width:900px) 100vw, 480px" cap={copy("Grok Bot researching companies on the marketplace.")}/></div>
     <div className="op-shots" style={{marginTop:28}}>
       <Shot src="article-business-finding.jpg" w={2000} h={1034} path="figure · the business finding" alt={copy("Figure summarising the business finding: attention measured, commercial ROI unknown")} cap={copy("Attention measured, ROI unproven.")}/>
       <Shot src="article-two-research-directions.jpg" w={2000} h={934} path="figure · two research directions" alt={copy("Figure showing the split between the deterministic measurable half and the agent-researched unmeasurable half")} cap={copy("Code for what can be measured, agents for what cannot.")}/>
@@ -346,7 +345,7 @@ export default async function Page({params}: {params: Promise<{locale: string}>}
     <h2>{copy("What is built, demonstrated, agent-executed, human-assisted, experimental or absent.")}</h2>
     <table className="op-table"><tbody>{classes.map(([k,v])=><tr key={k}><th><span className="op-chip" data-s={k}>{copy(k)}</span></th><td>{copy(v)}</td></tr>)}</tbody></table>
     <table className="op-table" style={{marginTop:32}}><thead><tr><th>{copy("Layer")}</th><th>{copy("Status")}</th><th>{copy("Evidence")}</th></tr></thead><tbody>{truth.map(t=><tr key={t.layer}><th>{copy(t.layer)}</th><td><span className="op-chip" data-s={t.status}>{copy(t.status)}</span></td><td>{copy(t.d)}</td></tr>)}</tbody></table>
-    <p className="op-caption">{copy("This page does not claim full autonomous operation. It claims one bounded run in which the reasoning loop ran without me for most of 24 hours, under caps, with every step recorded, and with a human required three times.")}</p>
+    <p className="op-caption">{copy("I intervened three times during the 24 hours. The event log shows when and why.")}</p>
   </div></section>
 
   <section className="op-section"><div className="shell"><div className="op-bigidea">

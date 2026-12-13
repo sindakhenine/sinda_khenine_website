@@ -3,12 +3,12 @@ export type FistbumpBenefitsCopy = {eyebrow: string; title: string; intro: strin
 
 const en: FistbumpBenefitsCopy = {
   "eyebrow": "Why use Fistbump?",
-  "title": "Eight reasons to make it yours.",
-  "intro": "What would make today more interesting? Pick a reason and meet your guide.",
+  "title": "What you can do with Fistbump",
+  "intro": "Choose a feature to see how it works.",
   "stageLabel": "Your Fistbump crew",
   "pause": "Pause animations",
   "resume": "Play animations",
-  "free": "Start free. Explore at your own pace.",
+  "free": "Free to join.",
   "planNote": "Sign in with X. Optional Plus adds more ways to connect. Ages 18+.",
   "plus": "Fistbump Plus",
   "items": [
@@ -105,12 +105,12 @@ const en: FistbumpBenefitsCopy = {
 
 const de: FistbumpBenefitsCopy = {
   "eyebrow": "Warum Fistbump nutzen?",
-  "title": "Acht Gründe, dabei zu sein.",
-  "intro": "Was würde deinen Tag interessanter machen? Wähle einen Grund und lass dich begleiten.",
+  "title": "Was du mit Fistbump machen kannst",
+  "intro": "Wähle eine Funktion aus, um mehr darüber zu erfahren.",
   "stageLabel": "Deine Fistbump-Crew",
   "pause": "Animationen pausieren",
   "resume": "Animationen abspielen",
-  "free": "Starte kostenlos. Entdecke in deinem Tempo.",
+  "free": "Kostenlos anmelden.",
   "planNote": "Anmeldung mit X. Optionales Plus bietet mehr Möglichkeiten zum Vernetzen. Ab 18 Jahren.",
   "plus": "Fistbump Plus",
   "items": [
@@ -207,12 +207,12 @@ const de: FistbumpBenefitsCopy = {
 
 const fr: FistbumpBenefitsCopy = {
   "eyebrow": "Pourquoi utiliser Fistbump ?",
-  "title": "Huit raisons de vous y retrouver.",
-  "intro": "Qu’est-ce qui rendrait votre journée plus intéressante ? Choisissez une raison et suivez le guide.",
+  "title": "Ce que vous pouvez faire avec Fistbump",
+  "intro": "Sélectionnez une fonctionnalité pour voir comment elle marche.",
   "stageLabel": "Votre équipe Fistbump",
   "pause": "Mettre les animations en pause",
   "resume": "Relancer les animations",
-  "free": "Commencez gratuitement. Explorez à votre rythme.",
+  "free": "Inscription gratuite.",
   "planNote": "Connexion avec X. Plus, en option, offre davantage de façons de se connecter. 18 ans et plus.",
   "plus": "Fistbump Plus",
   "items": [

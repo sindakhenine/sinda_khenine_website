@@ -12,7 +12,7 @@ export function BookFeature({locale, standalone = false}: {locale: string; stand
     coverAction: copy("Open a preview of The Subconscious Architect"),
     coverAlt: copy("Cover of The Subconscious Architect by Sinda Khenine."),
     more: copy("The story behind the book"),
-    status: copy("Forthcoming"),
+    status: copy("Coming 2027"),
     caption: copy("A small look inside"),
     previewTitle: copy("Inside the book"),
     close: copy("Close preview"),
