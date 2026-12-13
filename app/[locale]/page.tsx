@@ -14,25 +14,36 @@ const featured=projects.filter(p=>p.featured);const reel=locale==="de"||locale==
   <header className="hx">
     <div className="shell hx-grid">
       <div className="hx-copy">
-        <TrackedLink className="hx-badge" href="https://skatalystai.com" eventName="skatalyst_link_clicked"><span>{copy("Founder, SKatalyst AI")}</span><span aria-hidden="true">↗</span></TrackedLink>
-        <h1 className="hx-title"><span>Sinda</span> <span className="hx-surname">Khenine</span></h1>
-        <p className="hx-role">{copy(siteConfig.headline)}</p>
+        <p className="hx-greeting">{copy("Hello, I’m")}</p>
+        <h1 className="hx-title"><span>Sinda</span> <span className="hx-surname">Khenine.</span></h1>
+        <p className="hx-role">{copy("AI Engineer. Founder. Innovator.")}</p>
+        <div className="hx-topics">
+          <Link href="/research">{copy("Research")}</Link>
+          <Link href="/speaking">{copy("Speaking")}</Link>
+          <Link href="/about#training">{copy("Education")}</Link>
+          <Link href="/about#ventures">{copy("Entrepreneurship")}</Link>
+        </div>
       </div>
       <div className="hx-visual" data-tilt>
-        <figure className="hx-portrait">
-          <Image src="/assets/about/sinda-portrait-personal.jpg" alt={copy("Portrait of Sinda Khenine.")} width={400} height={400} sizes="(max-width: 760px) 82vw, 440px" priority/>
-        </figure>
-        <div className="hx-caption">
-          <Link href="/speaking">{copy("MLcon speaker")} <span aria-hidden="true">↗</span></Link>
-          <span>{copy("Based in Germany")}</span>
+        <div className="hx-portrait">
+          <Image src={siteConfig.portrait} alt={copy("Portrait of Sinda Khenine.")} width={1200} height={1599} sizes="(max-width: 760px) 86vw, (max-width: 1200px) 38vw, 460px" priority/>
+          <Link className="hx-memory" href="/about">
+            <Image src="/assets/about/sinda-childhood-computer.jpg" alt={copy("Sinda as a young girl, sitting at a desktop computer with her hands on the keyboard.")} width={1028} height={765} sizes="(max-width: 760px) 135px, 168px"/>
+            <span>{copy("It started here.")} <span aria-hidden="true">↗</span></span>
+          </Link>
         </div>
-        <Link className="hx-memory" href="/about">
-          <Image src="/assets/about/sinda-childhood-computer.jpg" alt={copy("Sinda as a young girl, sitting at a desktop computer with her hands on the keyboard.")} width={1028} height={765} sizes="(max-width: 760px) 150px, 190px"/>
-          <span>{copy("It started here.")} <span aria-hidden="true">↗</span></span>
-        </Link>
+        <div className="hx-caption">
+          <span>{copy("Based in Germany")}</span>
+          <Link href="/speaking">{copy("MLCon Speaker")}</Link>
+          <Link href="/about#codex">{copy("Codex Ambassador")}</Link>
+        </div>
       </div>
       <div className="hx-details">
-        <p className="hx-note">{copy("I build tools that let teams trace a number on a dashboard back to its source. I also test how far AI agents can get before I need to step in.")}</p>
+        <p className="hx-note">
+          {copy("I explore what intelligence can become, engineer what it can do, and build technology that makes it useful.")}{" "}
+          {copy("I founded ")}<TrackedLink href={siteConfig.companyUrl} eventName="skatalyst_link_clicked">SKatalyst AI</TrackedLink>
+          {copy(" and launched ")}<Link href="/projects/fistbump">Fistbump</Link>.
+        </p>
         <div className="actions"><Link className="button primary" href="/projects">{copy("View projects")} <span aria-hidden="true">↗</span></Link><Link className="button" href="/resume">{copy("Resume")} <span aria-hidden="true">↗</span></Link><Link className="home-text-link" href="/about">{copy("About me")} <span aria-hidden="true">↗</span></Link></div>
         <SocialLinks className="social-links hx-social"/>
       </div>
