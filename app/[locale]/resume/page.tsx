@@ -1,29 +1,88 @@
+import Image from "next/image";
 import {setRequestLocale} from "next-intl/server";
 import {getCopy} from "@/i18n/server";
 import {createPageMetadata} from "@/lib/seo";
-import Image from "next/image";
 import {Link} from "@/i18n/navigation";
-import {TrackedLink} from "@/components/TrackedLink";
 import {siteConfig} from "@/content/site/config";
+import cv from "@/content/site/resume.json";
 import {SocialLinks} from "@/components/SocialLinks";
-const languages = {en: "English", de: "Deutsch", fr: "Français"} as const;
-type Language = keyof typeof languages;
+import {ProfileDownloads} from "@/components/ProfileDownloads";
 
-export async function generateMetadata({params}: {params: Promise<{locale: string}>}) { const {locale} = await params; return createPageMetadata("/resume", {title: "Resume", description: "Sinda Khenine’s resume: AI orchestration, data engineering and business intelligence experience, education and conference speaking. Download the PDF."}, locale); }
-const expertise=["AI orchestration and agent systems", "Context engineering and RAG", "MCP and bounded tool use", "Agent evaluation and observability", "Frontier AI coding agents", "Enterprise data architecture", "Apache Spark and data pipelines", "Business intelligence and analytics", "Machine learning and forecasting", "Document understanding and validation"];
+type Props = {params: Promise<{locale: string}>};
 
-export default async function Resume({params}: {params: Promise<{locale: string}>}){
-  const {locale} = await params; setRequestLocale(locale); const copy = getCopy(locale);
-  const files = siteConfig.resumeFiles; const current: Language = locale === "de" || locale === "fr" ? locale : "en";
-  const others = (Object.keys(languages) as Language[]).filter(language => language !== current);
-return <div className="plain-surface resume-page">
-  <div className="shell resume-hero page-hero-utility"><div><h1>{copy("My experience.")}</h1><p className="lede">{copy(siteConfig.headline)}{copy(". Experience since 2017 across industrial analytics, machine learning and enterprise data platforms. Today, my focus is AI orchestration, context engineering, agent systems and software development with frontier AI coding agents.")}</p><div className="cv-card" data-glow><div className="cv-card-main"><p className="eyebrow">{copy("Curriculum vitae")}</p><TrackedLink className="button primary" href={files[current]} download eventName="cv_downloaded">{copy("Download Resume ")}<span className="button-meta">PDF · {languages[current]}</span> <span aria-hidden="true">↓</span></TrackedLink></div><p className="cv-card-other"><span>{copy("Other languages")}</span>{others.map(language => <TrackedLink key={language} href={files[language]} download hrefLang={language} lang={language} eventName="cv_downloaded">{languages[language]}</TrackedLink>)}</p></div><SocialLinks/></div><Image src="/assets/about/sinda-portrait-personal.jpg" alt={copy("Portrait of Sinda Khenine.")} width={400} height={400} sizes="(max-width: 800px) 90vw, 380px" priority/></div>
-  <section><div className="shell resume-grid"><aside className="expertise-panel"><h2>{copy("Selected Expertise")}</h2><ul>{expertise.map(x=><li key={x}>{copy(x)}</li>)}</ul></aside><div className="resume-chronology"><h2>{copy("AI orchestration and engineering")}</h2><p>{copy("Build and experiment with agent workflows, tool contracts and persistent context. Use frontier AI coding agents to implement and iterate on software, with architecture, code review, testing and validation guiding the work.")}</p><article className="timeline-item"><h3><Link href="/projects/fistbump">Fistbump</Link></h3><p>{copy("Creator, product design and engineering. A live web app to follow AI news, model releases and research from the original sources, try community apps and find hackathons and events to learn by doing.")}</p></article><article className="timeline-item"><h3><Link href="/projects/skatalyst-ai">{copy("SKatalyst AI")}</Link></h3><p>{copy("Founder, AI architecture and engineering. An agentic platform for structured context and customer-owned applications, with human approval gates and data-derived validation. Private Beta.")}</p></article><article className="timeline-item"><h3><Link href="/projects/one-person-ai-company">{copy("One-Person AI Company")}</Link></h3><p>{copy("Designed and ran a 24-hour agent orchestration experiment with validated decisions, claim verification and persistent event logs. Final synthesis at T+24h with three human interventions. Local experiment.")}</p></article><article className="timeline-item"><h3><Link href="/projects/grok-arena">{copy("Grok Arena")}</Link></h3><p>{copy("Ten agent roles, 30 role-scoped MCP tools and an orchestrator with persistent sessions. A seven-agent run executed the council chain; a full external-agent match remains unproven. Local experiment.")}</p></article><h2>{copy("Professional experience")}</h2>
-    <article className="timeline-item"><p className="eyebrow">{copy("September 2020 to Present")}</p><h3>{copy("Senior Big Data & Business Intelligence Engineer")}</h3><p>{copy("Large-scale data platforms, analytical decision systems, machine-learning workflows and AI automation in an industrial environment.")}</p></article>
-    <article className="timeline-item"><p className="eyebrow">{copy("September 2019 to August 2020")}</p><h3>{copy("Big Data Analyst · Contract")}</h3><p>{copy("Dashboards, consumer-feedback analysis and predictive-modeling support.")}</p></article>
-    <article className="timeline-item"><p className="eyebrow">{copy("February 2017 to July 2019")}</p><h3>{copy("Data Scientist")}</h3><p>{copy("Forecasting, statistical analysis and heterogeneous-source integration.")}</p></article>
-    <h2>{copy("Education")}</h2><article className="timeline-item"><h3>{copy("Engineering Degree · Big Data & Business Intelligence")}</h3><p>{copy("Ecole Polytechnique Internationale · 2018 to 2020 · Grade: Very Good.")}</p></article><article className="timeline-item"><h3>{copy("Engineering studies · Computer Science")}</h3><p>{copy("ESPRIT · 2017 to 2018.")}</p></article>
-    <section className="research-plan" aria-labelledby="research-plan-title"><div><h2 id="research-plan-title">{copy("Planned PhD Research")}</h2></div><div><p><strong>{copy("Expected start:")}</strong> {copy(" Q4 2026")}</p><p><strong>{copy("Research direction:")}</strong> {copy(" Reliable enterprise AI, context engineering, data governance, and agent systems.")}</p></div></section>
-    <h2>{copy("Speaking and writing")}</h2><p>{copy("Speaker at MLcon Berlin and Munich in 2025 and 2026. Published author on VibeKode. ")}<i>{copy("The Subconscious Architect")}</i> {copy(" is due in 2027.")}</p><div className="actions"><Link className="button" href="/speaking">{copy("Speaking")}</Link><Link className="button" href="/writing">{copy("Writing")}</Link><Link className="button" href="/contact">{copy("Contact")}</Link></div>
-  </div></div></section>
-</div>}
+export async function generateMetadata({params}: Props) {
+  const {locale} = await params;
+  return createPageMetadata("/resume", {
+    title: "Resume",
+    description: "Sinda Khenine’s technical résumé covers AI agents, industrial data engineering, Fistbump, SKatalyst AI and her work as an OpenAI Codex Ambassador.",
+  }, locale);
+}
+
+export default async function Resume({params}: Props) {
+  const {locale} = await params;
+  setRequestLocale(locale);
+  const copy = getCopy(locale);
+  const current = locale === "de" || locale === "fr" ? locale : "en";
+
+  return <div className="plain-surface resume-page">
+    <header className="shell resume-hero page-hero-utility">
+      <div>
+        <p className="hx-greeting">{copy("Resume")}</p>
+        <h1>Sinda <em className="hx-surname">Khenine.</em></h1>
+        <p className="hx-role">{copy(cv.headline)}</p>
+        <p className="cv-credential">{copy(cv.credential)}</p>
+        <p className="cv-ventures"><Link href="/about#ventures">{copy(cv.founder)}</Link></p>
+        <p className="cv-bio">{copy(cv.intro)}</p>
+        <ProfileDownloads locale={locale} kind="resume"/>
+        <SocialLinks/>
+      </div>
+      <Image src={siteConfig.portrait} alt={copy("Portrait of Sinda Khenine.")} width={1200} height={1599}
+        sizes="(max-width: 760px) 90vw, (max-width: 1100px) 39vw, 430px" priority/>
+    </header>
+    <section className="shell resume-grid">
+      <aside className="expertise-panel">
+        <h2>{copy(cv.stackTitle)}</h2>
+        <dl>{cv.stack.map(group => <div key={group.area}>
+          <dt>{copy(group.area)}</dt>
+          <dd>{copy(group.tools)}</dd>
+        </div>)}</dl>
+      </aside>
+      <div className="resume-chronology">
+        <h2>{copy(cv.jobsTitle)}</h2>
+        {cv.jobs.map(job => <article className="timeline-item" key={job.date}>
+          <p className="eyebrow">{copy(job.date)}</p>
+          <div>
+            <h3>{copy(job.title)}</h3>
+            {job.bullets.map(line => <p key={line}>{copy(line)}</p>)}
+          </div>
+        </article>)}
+        <h2>{copy(cv.venturesTitle)}</h2>
+        {cv.ventures.map(venture => <article className="timeline-item" key={venture.path}>
+          <h3><Link href={venture.path}>{venture.title}</Link></h3>
+          <div><strong>{copy(venture.role)}</strong>{venture.bullets.map(line => <p key={line}>{copy(line)}</p>)}</div>
+        </article>)}
+        <h2>{copy(cv.proofTitle)}</h2>
+        {cv.proof.map(project => <article className="cv-project" key={project.path}>
+          <h3><Link href={project.path}>{copy(project.title)}</Link></h3>
+          <p className="cv-tools">{project.stack}</p>
+          {project.bullets.map(line => <p key={line}>{copy(line)}</p>)}
+        </article>)}
+        <h2>{copy(cv.outreachTitle)}</h2>
+        {cv.outreach.map(item => <article className="cv-project" key={item.path}>
+          <h3><Link href={item.path}>{copy(item.title)}</Link></h3>
+          {item.bullets.map(line => <p key={line}>{copy(line)}</p>)}
+        </article>)}
+        <div className="actions">
+          <a className="button primary" href={siteConfig.speakerFiles[current]}>{copy("View speaker deck")} <span className="button-meta">PDF</span></a>
+          <Link className="button" href="/speaking">{copy("Speaking")}</Link>
+          <Link className="button" href="/contact">{copy("Contact")}</Link>
+        </div>
+        <h2>{copy(cv.educationTitle)}</h2>
+        {cv.education.map(study => <article className="cv-project" key={study.place}>
+          <h3>{copy(study.title)}</h3>
+          <p>{copy(study.place)} {copy(study.focus)}</p>
+        </article>)}
+      </div>
+    </section>
+  </div>;
+}

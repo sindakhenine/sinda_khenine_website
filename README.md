@@ -14,14 +14,23 @@ npm run dev
 
 Open `http://localhost:3000`. Never commit `.env.local` or real credentials.
 
-## Resume updates
+## Résumé and speaker downloads
 
-The downloadable resume is `public/Sinda_Khenine_Resume.pdf`. Update the content in
-`resume/build_resume.py` and its HTML companion, `resume/Sinda_Khenine_Resume.html`,
-then run `python3 resume/build_resume.py` with ReportLab and Pillow installed.
-Review both PDF pages and links before committing the regenerated PDF; the Next.js
-build serves this file as-is. The shared website headline and social links are in
-`content/site/config.ts`.
+The résumé page and PDFs share `content/site/resume.json` and the message catalogues in
+`i18n/messages`. Speaker copy and links live in `resume/build_speaker.py`. File URLs are in
+`content/site/config.ts`. Static files in `public` are served as committed.
+
+Run `npm run build` first so the PDF generators can read the website fonts. Install
+`reportlab` and `fonttools[woff]` in a Python environment, then run the following commands.
+
+```sh
+python3 resume/build_resume.py
+python3 resume/build_speaker.py
+```
+
+These regenerate two-page CVs and six-slide speaker PDFs in English, German and French,
+plus the standalone English HTML résumé. For a custom italic font set `SERIF_ITALIC`
+to a local italic TrueType font. Verify the PDFs visually and check their links before publishing.
 
 ## Production deployment
 

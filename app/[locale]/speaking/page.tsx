@@ -2,6 +2,7 @@ import Image from "next/image";
 import {setRequestLocale} from "next-intl/server";
 import {getCopy} from "@/i18n/server";
 import {createPageMetadata} from "@/lib/seo";
+import {ProfileDownloads} from "@/components/ProfileDownloads";
 import {ConferenceVideo} from "@/components/ConferenceVideo";
 import {TrackedLink} from "@/components/TrackedLink";
 import {berlinPhotos, conferenceProfile, events} from "@/content/speaking/events";
@@ -10,7 +11,7 @@ import styles from "./speaking.module.css";
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
-  return createPageMetadata("/speaking", {title: "Speaking", description: "Talks by Sinda Khenine at MLcon Berlin and Munich on context engineering, AI agents and enterprise data, with photos from Berlin 2026.", image: berlinPhotos[0].src}, locale);
+  return createPageMetadata("/speaking", {title: "Speaking", description: "Sinda Khenine’s talks on AI agents and technical workshops with Codex. Download her speaker deck and explore six MLCon sessions in Berlin and Munich.", image: berlinPhotos[0].src}, locale);
 }
 
 export default async function Speaking({params}: {params: Promise<{locale: string}>}) {
@@ -20,8 +21,13 @@ export default async function Speaking({params}: {params: Promise<{locale: strin
   const date = new Intl.DateTimeFormat(locale, {day:"numeric", month:"long", year:"numeric", timeZone:"UTC"});
   return <div className="speaking-page plain-surface">
     <header className="shell speaking-page-hero page-hero page-hero-editorial">
-      <p className="eyebrow">{copy("On stage")}</p><h1>{copy("Speaking")}</h1>
-      <p className="lede">{copy("Talks on context engineering, AI agents and the enterprise data behind them. Here are the sessions I’ve delivered in Berlin and Munich.")}</p>
+      <div>
+        <p className="hx-greeting">{copy("Talks and workshops")}</p>
+        <h1>{copy("Speaking")}</h1>
+        <p className="lede">{copy("My talks cover how AI agents choose sources and when they need permission to act. In workshops, developers write tests for code they build with Codex.")}</p>
+        <a className="ab-text-link" href="mailto:founder@skatalystai.com">{copy("Invite me to speak")} <span aria-hidden="true">↗</span></a>
+      </div>
+      <ProfileDownloads locale={locale} kind="speaker"/>
     </header>
     <section className={styles.berlin} id="berlin-2026" aria-labelledby="berlin-title"><div className="shell">
       <header className={styles.featureHead}>

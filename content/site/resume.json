@@ -1,0 +1,149 @@
+{
+  "headline": "AI Engineer. Founder. Innovator.",
+  "credential": "OpenAI Codex Ambassador and MLCon speaker",
+  "intro": "Senior AI and data engineer with nine years in industrial analytics. I build forecasting models and data pipelines, and test how reliably AI agents can generate software.",
+  "stackTitle": "Technical skills",
+  "stack": [
+    {
+      "area": "AI engineering",
+      "tools": "Agent orchestration, context engineering, RAG, MCP, Codex, OCR"
+    },
+    {
+      "area": "Data and ML",
+      "tools": "Apache Spark, SQL, PostgreSQL, data pipelines, forecasting, text mining"
+    },
+    {
+      "area": "Development",
+      "tools": "TypeScript, React, Next.js, Expo, Node.js, Express, Prisma, Supabase"
+    },
+    {
+      "area": "Cloud and testing",
+      "tools": "Google Cloud Run, Cloud SQL, Docker, Redis, BullMQ, Jest, Vitest"
+    }
+  ],
+  "jobsTitle": "Professional experience",
+  "jobs": [
+    {
+      "title": "Senior Big Data & Business Intelligence Engineer",
+      "place": "Electrolux Group, Germany",
+      "date": "September 2020 to Present",
+      "bullets": [
+        "Led development of data pipelines that let R&D teams compare product performance with customer feedback and identify improvements.",
+        "Built machine learning models to forecast trends and identify patterns in large industrial datasets.",
+        "Designed decision support tools for product teams and contributed to AI automation for industrial reporting."
+      ]
+    },
+    {
+      "title": "Big Data Analyst (contract)",
+      "place": "Electrolux Group, Germany",
+      "date": "September 2019 to August 2020",
+      "bullets": [
+        "Built dashboards to compare product feedback and prepared data for predictive models."
+      ]
+    },
+    {
+      "title": "Data Scientist",
+      "place": "DomElec, Tunisia",
+      "date": "February 2017 to July 2019",
+      "bullets": [
+        "Combined data from multiple sources and built forecasting models for operational planning and performance tracking."
+      ]
+    }
+  ],
+  "venturesTitle": "Founder experience",
+  "ventures": [
+    {
+      "title": "Fistbump",
+      "role": "Founder and engineer, live app",
+      "path": "/projects/fistbump",
+      "url": "https://fistbump.world/",
+      "bullets": [
+        "Launched a React and TypeScript app with Expo and Supabase. Users follow AI news from original sources, try community apps and find hackathons and teammates."
+      ]
+    },
+    {
+      "title": "SKatalyst AI",
+      "role": "Founder and AI engineer, private beta",
+      "path": "/projects/skatalyst-ai",
+      "url": "https://skatalystai.com",
+      "bullets": [
+        "Built a platform that turns company data into applications. It checks generated results against values computed directly from the source data."
+      ]
+    }
+  ],
+  "proofTitle": "Engineering projects",
+  "proof": [
+    {
+      "title": "Application validation at SKatalyst AI",
+      "path": "/projects/skatalyst-ai",
+      "stack": "Node.js, Express, PostgreSQL 16, Redis, Google Cloud Run",
+      "bullets": [
+        "Designed a workflow that records which source supports each metric. Users approve the proposed design before the system generates an application.",
+        "Built automated checks that compare generated results with reference values. The private beta includes about 600 tests across more than 100 files."
+      ]
+    },
+    {
+      "title": "One-Person AI Company",
+      "path": "/projects/one-person-ai-company",
+      "stack": "TypeScript, Next.js, PostgreSQL, Prisma, OpenClaw, Grok Bot",
+      "bullets": [
+        "Ran a 24-hour research experiment with two agents. Logged 465 events and made three corrections, including a change to stop paid calls when no new information arrived."
+      ]
+    },
+    {
+      "title": "Grok Arena",
+      "path": "/projects/grok-arena",
+      "stack": "React Three Fiber, MCP, JSON-RPC, OAuth 2.0, Vitest",
+      "bullets": [
+        "Designed ten agent roles and 30 Model Context Protocol (MCP) tools. A rules engine checks each proposed action before it changes the simulation."
+      ]
+    },
+    {
+      "title": "Reha",
+      "path": "/projects/reha",
+      "stack": "TypeScript, React, Express, Vite",
+      "bullets": [
+        "Built a rehabilitation planning prototype with separate views for patients, therapists and administrators. Presented it to rehabilitation organizations using test data."
+      ]
+    }
+  ],
+  "outreachTitle": "Teaching, speaking and writing",
+  "outreach": [
+    {
+      "title": "OpenAI Codex Ambassador",
+      "path": "/about#codex",
+      "bullets": [
+        "I teach developers how to use Codex to write tests, review changes and check for regressions."
+      ]
+    },
+    {
+      "title": "MLCon speaker and technical trainer",
+      "path": "/speaking",
+      "bullets": [
+        "Delivered six sessions in Berlin and Munich in 2025 and 2026 on topics including AI copilots, context engineering and when an agent needs permission to act."
+      ]
+    },
+    {
+      "title": "Writing and research",
+      "path": "/writing",
+      "bullets": [
+        "Published “Context Engineering Is the New Prompt Engineering” in VibeKode (October 2026). My first book, The Subconscious Architect, is due in 2027.",
+        "I study how agents choose trustworthy sources and how to test the software they generate."
+      ]
+    }
+  ],
+  "educationTitle": "Education",
+  "education": [
+    {
+      "title": "Engineering degree in Big Data and Business Intelligence",
+      "place": "École Polytechnique Internationale, 2018 to 2020. Graduated with a grade of Very Good.",
+      "focus": "Machine learning, deep learning, data mining and text mining."
+    },
+    {
+      "title": "Computer science engineering studies",
+      "place": "ESPRIT, 2017 to 2018.",
+      "focus": "Mathematics and software engineering."
+    }
+  ],
+  "founder": "Founder of SKatalyst AI and Fistbump"
+}
