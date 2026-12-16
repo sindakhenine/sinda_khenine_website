@@ -1,6 +1,6 @@
 import {NextRequest,NextResponse} from "next/server";
 import {createHash,randomUUID} from "node:crypto";
-import {submitContact,validateContact} from "@/lib/email/contact";
+import {submitContact,validateContact,websiteRecipient} from "@/lib/email/contact";
 import {resendMailClient} from "@/lib/email/resend";
 
 const recent=new Map<string,number>();
@@ -35,7 +35,7 @@ export async function POST(request:NextRequest){
   }
 
   const apiKey=process.env.RESEND_API_KEY;
-  if(!apiKey||!process.env.RESEND_FROM_EMAIL||process.env.CONTACT_TO_EMAIL!=="founder@skatalystai.com"){
+  if(!apiKey||!process.env.RESEND_FROM_EMAIL||!websiteRecipient(process.env.CONTACT_TO_EMAIL)){
     logContact({requestId,success:false,errorCategory:"configuration"});
     return NextResponse.json({ok:false,message:"Email is temporarily unavailable.",errors:{}},{status:503});
   }

@@ -1,3 +1,4 @@
+import {siteConfig} from "@/content/site/config";
 import {setRequestLocale} from "next-intl/server";
 import {Link} from "@/i18n/navigation";
 import {FistbumpFeature} from "@/components/fistbump/FistbumpFeature";
@@ -27,7 +28,7 @@ export default async function FistbumpPage({params}: {params: Promise<{locale: s
     <div className="shell">
       <FistbumpLearning copy={getFistbumpCampaign(locale)}/>
       <FistbumpBenefits copy={getFistbumpBenefits(locale)}/>
-      <div className={styles.close}><h2>{t.closing}</h2><div className={styles.actions}><a className={styles.primary} href={fistbumpLinks.app}>{t.open} ↗</a><a href={fistbumpLinks.site}>{t.visit} ↗</a></div></div>
+      <div className={styles.close}><h2>{t.closing}</h2><div className={styles.actions}><a className={styles.primary} href={fistbumpLinks.app}>{t.open} ↗</a><a href={fistbumpLinks.site}>{t.visit} ↗</a><a href={`mailto:${siteConfig.founderEmail}`}>{siteConfig.founderEmail}</a></div></div>
     </div>
   </article>;
 }

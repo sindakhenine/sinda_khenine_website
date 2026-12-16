@@ -51,9 +51,9 @@ export const identityGraph = {
       jobTitle: siteConfig.headline,
       description: siteConfig.description,
       sameAs: [siteConfig.social.linkedin, siteConfig.social.x, siteConfig.social.github],
-      worksFor: {"@id": entityIds.organization},
+      affiliation: {"@id": entityIds.organization},
       mainEntityOfPage: {"@id": entityIds.profile},
-      knowsAbout: ["AI orchestration", "AI agent systems", "Context engineering", "Frontier AI coding agents", "Data engineering", "Business intelligence", "Machine learning"],
+      knowsAbout: ["Industrial AI", "Python", "SQL", "Data engineering", "Machine learning", "Predictive modelling", "Engineering data management", "Product ownership", "Technical leadership", "Retrieval-augmented generation", "Agentic AI", "Intelligent document processing", "LLM information extraction", "AI orchestration", "Multi-agent systems", "AI evaluation", "Business intelligence", "Context engineering", "Model Context Protocol"],
     },
     {
       "@type": "Organization",
@@ -81,7 +81,7 @@ export const profileSchema = {
   "@type": "ProfilePage",
   "@id": entityIds.profile,
   url: canonicalUrl("/about"),
-  name: "About Sinda Khenine, Founder of SKatalyst AI",
+  name: "About Sinda Khenine | Industrial AI and data engineering",
   mainEntity: {"@id": entityIds.person},
   isPartOf: {"@id": entityIds.website},
 };

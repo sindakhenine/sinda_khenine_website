@@ -15,11 +15,13 @@ Copy `.env.example` to `.env.local` and add server-side values. Never prefix the
 
 `SUBSCRIPTION_TOKEN_SECRET` must be a randomly generated secret of at least 32 bytes. A durable database must store a hashed token identifier, normalized email, optional first name, expiry time, confirmation time, and single-use state before subscription can be enabled.
 
+Set `CONTACT_TO_EMAIL=contact@sindakhenine.com` for website and speaking inquiries. Use `founder@skatalystai.com` for SKatalyst AI and Fistbump only. Keep the verified Resend sender separate. Confirm that the website inbox receives mail before deployment.
+
 ## Local and preview testing
 
 1. Use a Resend test key or restricted test environment.
 2. Run `npm run dev` and submit `/contact` with an address you control.
-3. Confirm both the founder notification and visitor confirmation arrive.
+3. Confirm both the website notification and visitor confirmation arrive.
 4. Confirm Reply-To targets the visitor.
 5. Test invalid input, the honeypot, throttling, and a simulated Resend failure.
 6. Repeat in preview with preview-only environment variables and approved recipient addresses.

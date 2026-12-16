@@ -42,6 +42,6 @@ export default async function RootLayout({children, params}: {children: React.Re
     <SiteFx/>
     <Footer/>
     <Analytics/>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeJsonLd({...identityGraph, "@graph": identityGraph["@graph"].map(entity => entity["@type"] === "WebSite" ? {...entity, inLanguage: ["en", "de", "fr"]} : entity)})}}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeJsonLd({...identityGraph, "@graph": identityGraph["@graph"].map(entity => entity["@type"] === "Person" ? {...entity, description: t(siteConfig.description)} : entity["@type"] === "WebSite" ? {...entity, inLanguage: ["en", "de", "fr"]} : entity)})}}/>
   </NextIntlClientProvider></body></html>;
 }

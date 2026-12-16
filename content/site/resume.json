@@ -1,24 +1,32 @@
 {
-  "headline": "AI Engineer. Founder. Innovator.",
-  "credential": "OpenAI Codex Ambassador and MLCon speaker",
-  "intro": "Senior AI and data engineer with nine years in industrial analytics. I build forecasting models and data pipelines, and test how reliably AI agents can generate software.",
-  "stackTitle": "Technical skills",
+  "headline": "Senior AI Engineer. Technical Leader. Founder.",
+  "credential": "Industrial AI and data engineering · Product Owner · Project Lead",
+  "intro": "I’ve worked in industrial analytics, enterprise software and automation since 2017. I lead a team of three, set product priorities with laboratory engineers and design the data systems behind our applications. I also build AI agents that help engineers find and verify information in test reports.",
+  "stackTitle": "Core skills",
   "stack": [
     {
-      "area": "AI engineering",
-      "tools": "Agent orchestration, context engineering, RAG, MCP, Codex, OCR"
+      "area": "Leadership",
+      "tools": "Product ownership, technical project leadership, stakeholder management, requirements engineering and solution architecture"
     },
     {
-      "area": "Data and ML",
-      "tools": "Apache Spark, SQL, PostgreSQL, data pipelines, forecasting, text mining"
+      "area": "Software",
+      "tools": "Python, SQL, JavaScript, FastAPI, REST APIs and workflow automation"
     },
     {
-      "area": "Development",
-      "tools": "TypeScript, React, Next.js, Expo, Node.js, Express, Prisma, Supabase"
+      "area": "Data engineering",
+      "tools": "Data architecture and modelling, ETL and ELT pipelines, Apache Spark, Databricks, PostgreSQL, MySQL, SQL Server"
     },
     {
-      "area": "Cloud and testing",
-      "tools": "Google Cloud Run, Cloud SQL, Docker, Redis, BullMQ, Jest, Vitest"
+      "area": "Machine learning",
+      "tools": "Feature engineering, predictive modelling, forecasting and industrial analytics"
+    },
+    {
+      "area": "Industrial AI",
+      "tools": "Intelligent document processing, LLM extraction, AI agents, retrieval-augmented generation (RAG) and AI-assisted reporting"
+    },
+    {
+      "area": "BI and cloud",
+      "tools": "Power BI, data visualisation, Microsoft Azure, Google Cloud Platform (GCP)"
     }
   ],
   "jobsTitle": "Professional experience",
@@ -28,9 +36,12 @@
       "place": "Electrolux Group, Germany",
       "date": "September 2020 to Present",
       "bullets": [
-        "Led development of data pipelines that let R&D teams compare product performance with customer feedback and identify improvements.",
-        "Built machine learning models to forecast trends and identify patterns in large industrial datasets.",
-        "Designed decision support tools for product teams and contributed to AI automation for industrial reporting."
+        "Developed an engineering tool and led its rollout in Germany and Italy, then in the US and China. The tool supported about 120 users in four countries across three continents. Automating data entry saved an estimated 1.2 full-time equivalents (FTEs) in staff time.",
+        "Set priorities with lab and R&D teams and oversee delivery as Product Owner and Project Lead.",
+        "Design software architecture, build Python and SQL pipelines for product data and customer feedback, and resolve complex data integration issues.",
+        "Built an agentic AI workflow that extracts technical data from unstructured test reports with large language models (LLMs). Engineers use RAG to check results against source passages.",
+        "Built predictive models linking appliance performance to customer feedback and market trends.",
+        "Map appliance testing workflows with laboratory staff. Identify manual steps to automate and use AI to draft engineering reports and visual summaries."
       ]
     },
     {
@@ -38,7 +49,7 @@
       "place": "Electrolux Group, Germany",
       "date": "September 2019 to August 2020",
       "bullets": [
-        "Built dashboards to compare product feedback and prepared data for predictive models."
+        "Built dashboards for product teams to analyse customer feedback. Prepared datasets for predictive models and supported work on adaptive interfaces."
       ]
     },
     {
@@ -46,11 +57,11 @@
       "place": "DomElec, Tunisia",
       "date": "February 2017 to July 2019",
       "bullets": [
-        "Combined data from multiple sources and built forecasting models for operational planning and performance tracking."
+        "Integrated data from several sources and built statistical and machine learning models to forecast productivity and track operational performance."
       ]
     }
   ],
-  "venturesTitle": "Founder experience",
+  "venturesTitle": "Companies I founded",
   "ventures": [
     {
       "title": "Fistbump",
@@ -58,7 +69,7 @@
       "path": "/projects/fistbump",
       "url": "https://fistbump.world/",
       "bullets": [
-        "Launched a React and TypeScript app with Expo and Supabase. Users follow AI news from original sources, try community apps and find hackathons and teammates."
+        "Built and launched Fistbump with React Native, Expo, TypeScript and Supabase. Users follow AI news, try tools and find collaborators."
       ]
     },
     {
@@ -67,19 +78,19 @@
       "path": "/projects/skatalyst-ai",
       "url": "https://skatalystai.com",
       "bullets": [
-        "Built a platform that turns company data into applications. It checks generated results against values computed directly from the source data."
+        "Built a hybrid system for AI-generated applications. Users approve the model’s design. Deterministic checks compare results with independent calculations on the source data. The private beta includes about 600 automated tests across more than 100 files."
       ]
     }
   ],
-  "proofTitle": "Engineering projects",
+  "proofTitle": "Independent engineering projects",
   "proof": [
     {
       "title": "Application validation at SKatalyst AI",
       "path": "/projects/skatalyst-ai",
       "stack": "Node.js, Express, PostgreSQL 16, Redis, Google Cloud Run",
       "bullets": [
-        "Designed a workflow that records which source supports each metric. Users approve the proposed design before the system generates an application.",
-        "Built automated checks that compare generated results with reference values. The private beta includes about 600 tests across more than 100 files."
+        "I combine model-assisted design with deterministic validation. Users review the proposed application before code generation. Each metric links back to a source.",
+        "I built automated checks that recalculate each metric from the source data and flag differences in the generated application."
       ]
     },
     {
@@ -87,7 +98,7 @@
       "path": "/projects/one-person-ai-company",
       "stack": "TypeScript, Next.js, PostgreSQL, Prisma, OpenClaw, Grok Bot",
       "bullets": [
-        "Ran a 24-hour research experiment with two agents. Logged 465 events and made three corrections, including a change to stop paid calls when no new information arrived."
+        "I orchestrated two agents for 24 hours. One assigned research tasks and the other gathered evidence through an API. I logged 465 events and made three corrections, including a rule to stop paid calls when there was no new information."
       ]
     },
     {
@@ -95,7 +106,7 @@
       "path": "/projects/grok-arena",
       "stack": "React Three Fiber, MCP, JSON-RPC, OAuth 2.0, Vitest",
       "bullets": [
-        "Designed ten agent roles and 30 Model Context Protocol (MCP) tools. A rules engine checks each proposed action before it changes the simulation."
+        "Designed ten agent roles and 30 Model Context Protocol (MCP) tools. The simulation checks each tool call against permissions and guardrails before an agent can change its environment."
       ]
     },
     {
@@ -127,7 +138,7 @@
       "title": "Writing and research",
       "path": "/writing",
       "bullets": [
-        "Published “Context Engineering Is the New Prompt Engineering” in VibeKode (October 2026). My first book, The Subconscious Architect, is due in 2027.",
+        "VibeKode published my article “Context Engineering Is the New Prompt Engineering” in October 2026. My first book, The Subconscious Architect, is due in 2027.",
         "I study how agents choose trustworthy sources and how to test the software they generate."
       ]
     }
@@ -145,5 +156,68 @@
       "focus": "Mathematics and software engineering."
     }
   ],
-  "founder": "Founder of SKatalyst AI and Fistbump"
+  "founder": "Founder of SKatalyst AI and Fistbump",
+  "industrialTitle": "Industrial AI & Engineering",
+  "cases": [
+    {
+      "id": "engineering-reports",
+      "title": "Engineering document processing",
+      "brief": "After a testing tool was retired, I built a structured database from old reports. Engineers can search the archive with RAG and read the passages behind each result.",
+      "challenge": "A testing tool had been retired. Engineers still needed the specifications and observations buried in years of appliance test reports.",
+      "approach": "I traced how engineers used the reports, then built an AI agent that uses large language models (LLMs) to extract technical details from unstructured documents into a dedicated database. Retrieval-augmented generation (RAG) supplies relevant passages when an engineer asks a question.",
+      "outcome": "Engineers can search earlier work by topic and check the wording of the original report."
+    },
+    {
+      "id": "benchmarking",
+      "title": "Benchmarking and data integration",
+      "brief": "Designed a common data model for separate benchmarking databases so engineers could compare product performance and reuse earlier analyses.",
+      "challenge": "Comparing products meant gathering information from several benchmarking databases. The same engineering question could take a different route through the data each time.",
+      "approach": "I worked on the database design and integration of these sources into a shared environment. I modelled the relationships between product information, benchmarks and performance data and set up data pipelines for analysis.",
+      "outcome": "Product teams can use the same structure for a new comparison and for a follow-up analysis."
+    },
+    {
+      "id": "laboratory-workflows",
+      "title": "Laboratory workflow digitalisation",
+      "brief": "Mapped how laboratory teams distribute appliance tests and repeat manual tasks. Turned bottlenecks into requirements for digital workflows and automation.",
+      "challenge": "A queue of pending tests tells me how much work is waiting. It rarely tells me which step is holding the team up.",
+      "approach": "I follow the work with the people who test appliances. I map how they assign tests, where they repeat a manual step and what information they need next. I use that map to assess where AI-assisted workflow automation makes sense.",
+      "outcome": "As Product Owner, I use those observations to prioritise requirements and identify where automation would help. Some steps still need an engineer’s judgement."
+    },
+    {
+      "id": "engineering-intelligence",
+      "title": "AI-assisted engineering reports",
+      "brief": "Built dashboards and automated reports from structured engineering data. Worked on generative AI tools for drafting explanations and visuals for technical reviews.",
+      "challenge": "A laboratory engineer may need a detailed comparison. A product team often needs a chart and a short explanation of the same findings.",
+      "approach": "I worked on dashboards, automated reports and AI-assisted drafting of text and visuals. The reports and charts draw on structured engineering data.",
+      "outcome": "The same data can support a detailed engineering review and a shorter product discussion."
+    }
+  ],
+  "ventureSkills": "Independent project skills",
+  "languagesTitle": "Languages",
+  "languages": "English C2 · French C2 · Arabic C2 · German B2 · Korean A1",
+  "independentSkills": [
+    {
+      "area": "Agent design",
+      "tools": "Multi-agent orchestration, context engineering, tool calling, API integration, Model Context Protocol (MCP), OCR and multi-model integration"
+    },
+    {
+      "area": "AI evaluation",
+      "tools": "Agent permissions, guardrails, human-in-the-loop workflows and automated validation"
+    },
+    {
+      "area": "Development",
+      "tools": "TypeScript, React, Next.js, Node.js, Express, Prisma, Redis, Docker, Git, CI/CD, Google Cloud Run, Cloud SQL"
+    }
+  ],
+  "publications": "Speaking, training and research",
+  "shortResearch": "I ran two research agents for 24 hours. Their log recorded 465 events and three interventions, including a change to stop paid calls when no new evidence arrived.",
+  "speakerBrief": "Delivered six MLCon sessions in Berlin and Munich on AI copilots, context and agent permissions. As an OpenAI Codex Ambassador, I teach developers to review and test generated code.",
+  "articleBrief": "VibeKode published my article “Context Engineering Is the New Prompt Engineering” in October 2026. My first book, The Subconscious Architect, is due in 2027.",
+  "educationShort": "Computer science engineering studies at ESPRIT, 2017 to 2018.",
+  "highlightsTitle": "Independent projects and ventures",
+  "technicalProfile": "I develop AI agents that extract information from engineering reports. In my own projects, I connect models to tools, define their permissions and test the results against known data.",
+  "cvIntro": "Senior AI and data engineer with nine years of experience in industrial analytics, enterprise software and intelligent automation. At Electrolux Group, I lead a team of three, set product priorities and oversee delivery. I design data architectures and build AI agents that help engineers verify technical details against the original test reports.",
+  "portrait": "/assets/about/sinda-khenine-cv.jpg",
+  "rolloutHome": "I started building forecasting models in 2017, writing my own data pipelines in Python and SQL. Years later, I built a tool to automate data entry for engineers and led its rollout to about 120 users across four countries.",
+  "rolloutStory": "I built a tool to automate manual data entry for engineers. I led the rollout in Germany and Italy, then in the United States and China. About 120 people used it across four countries on three continents. The time it saved was equivalent to an estimated 1.2 full-time roles."
 }

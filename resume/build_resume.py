@@ -2,7 +2,7 @@
 import json
 from html import escape
 from reportlab.lib.pagesizes import A4
-from brand import (ROOT, PUBLIC, SITE, MAIL, PHOTO, NAVY, INK, SOFT, BLUE, SKY, MID, FAINT,
+from brand import (ROOT, PUBLIC, SITE, NAVY, INK, SOFT, BLUE, SKY, MID, FAINT,
                    LOCALES, Page, width, load_fonts)
 
 FILES = {'en':'Sinda_Khenine_Resume.pdf','de':'Sinda_Khenine_Lebenslauf.pdf','fr':'Sinda_Khenine_CV.pdf'}
@@ -10,6 +10,9 @@ SOCIAL = json.loads((ROOT / 'content/site/social.json').read_text())
 LINKS = [('LinkedIn', SOCIAL['linkedin']), ('GitHub', SOCIAL['github']),
          ('X · @' + SOCIAL['xHandle'], 'https://x.com/' + SOCIAL['xHandle'])]
 DATA = json.loads((ROOT / 'content/site/resume.json').read_text())
+PHOTO = DATA['portrait']
+# Keep the CV contact out of web content and speaker materials.
+MAIL = 'sinda.khenine555@gmail.com'
 W,H = A4
 X = 37
 TEXT = W - 2*X
@@ -33,117 +36,131 @@ def build(lang):
     def link(text, url):
         return f'<a href="{escape(url)}">{escape(text)}</a>'
 
+    cv.pdf.setSubject(t(DATA['credential']))
+    cv.pdf.setKeywords(', '.join([job['title'] for job in DATA['jobs']] + ['Python', 'SQL', 'RAG', 'Product Owner', 'Project Lead']))
     def section(name):
         nonlocal y
         html.append(f'<h2>{escape(t(name))}</h2>')
-        y += 12
-        end = cv.label(t(name), X, y,'display',16,INK)
-        cv.fill('#cbd6e6',end+12,y+10,W-X-end-12,.65)
-        y += 25
+        y += 9 if page == 1 else 8
+        end = cv.label(t(name), X, y,'display',15.8,INK)
+        assert end < W-X-10, name
+        cv.fill('#cbd6e6',end+12,y+10,W-X-end-12,.7)
+        y += 25 if page == 1 else 23
 
-    def entry(title, note='', url=None):
+    def entry(title, url=None, note=None):
         nonlocal y
-        title = t(title)
         html.append('<h3>'+(link(title,url) if url else escape(title))+'</h3>')
-        end = cv.label(title,X,y,'display',12.15,BLUE if url else INK,url)
-        y += 16
+        end = cv.label(title,X,y,'display',12 if page == 1 else 11.5,BLUE if url else INK,url)
+        assert end <= W-X, title
         if note:
-            html.append(f'<strong>{escape(note)}</strong>')
-            if end + width(note,'medium',9.4)+14 < W-X:
-                cv.label(note,W-X-width(note,'medium',9.4),y-13,'medium',9.4,MID)
-            else:
-                cv.label(note,X,y,'medium',9.4,MID)
-                y += 14
+            start = W-X-width(note,'medium',9.4)
+            assert start > end + 10, note
+            cv.label(note,start,y+2,'medium',9.4,MID)
+            html.append('<strong>'+escape(note)+'</strong>')
+        y += 16 if page == 1 else 15
 
-    def details(items, bullets=False):
+    def paragraph(value, *, bullet=False, gap=4):
         nonlocal y
-        if bullets:
-            html.append('<ul>')
-        for item in items:
-            text = t(item)
-            tag = 'li' if bullets else 'p'
-            html.append(f'<{tag}>{escape(text)}</{tag}>')
-            if bullets:
-                cv.label('•',X,y,'medium',10,BLUE)
-            pad = 13 if bullets else 0
-            y = cv.paragraph(text,X+pad,y,TEXT-pad,size=10.4,leading=14.6,color=INK)+3
-        if bullets:
-            html.append('</ul>')
-        y += 6
+        text = t(value)
+        tag = 'li' if bullet else 'p'
+        html.append(f'<{tag}>{escape(text)}</{tag}>')
+        if bullet:
+            cv.label('•',X,y,'medium',10,BLUE)
+        pad = 13 if bullet else 0
+        y = cv.paragraph(text,X+pad,y,TEXT-pad,size=10.4 if page==1 else 10.1,
+                         leading=14.1 if page==1 else 13.9,color=INK)+gap
 
-    def foot(number):
-        print(lang,number,'content bottom',round(y,1),'of',round(H-51,1))
+    def skill_rows(groups):
+        nonlocal y
+        space = max(width(t(item['area']),'medium',10.1) for item in groups)+16
+        for item in groups:
+            name,tools = t(item['area']),t(item['tools'])
+            cv.label(name,X,y,'medium',10.1,BLUE)
+            y = cv.paragraph(tools,X+space,y,TEXT-space,10.1,13.25,color=INK)+3.6
+            html.append(f'<p><b>{escape(name)}</b> &nbsp; {escape(tools)}</p>')
+
+    def foot():
+        print(lang,page,'content bottom',round(y,1),'of',round(H-49,1))
         if y > H-47:
-            raise ValueError(f'CV page {number} ({lang}) overflows by {y-H+47:.1f} pt')
+            raise ValueError(f'CV page {page} ({lang}) overflows by {y-H+47:.1f} pt')
         cv.fill('#cbd6e6',X,H-42,TEXT,.7)
         cv.label('Sinda Khenine',X,H-31,'medium',9,INK)
         cv.label('sindakhenine.com',X+93,H-31,'body',9,BLUE,SITE)
-        name = row(['December 2026','Dezember 2026','Décembre 2026'])+f'    {number} / 2'
+        name = row(['December 2026','Dezember 2026','Décembre 2026'])+f'    {page} / 2'
         cv.label(name,W-X-width(name,'mono',8.5),H-30,'mono',8.5,MID)
         cv.pdf.showPage()
 
-    cv.fill(NAVY,0,0,W,153)
-    cv.photo(PHOTO,W-X-88,17,88,117.26)
+    page = 1
+    cv.fill(NAVY,0,0,W,146)
+    cv.photo(PHOTO,W-X-84,16,84,112)
     cv.label('Sinda',X,12,'display',36,SOFT)
-    cv.label('Khenine.',X+width('Sinda','display',36)+9,9,'serif',40,SKY)
-    cv.label(t(DATA['headline']),X,57,'display',15.8,SOFT)
-    cv.label(t(DATA['founder']),X,82,'medium',10.7,SKY)
-    cv.label(t(DATA['credential']),X,98,'medium',10.7,FAINT)
+    cv.label('Khenine',X+width('Sinda','display',36)+9,9,'serif',40,SKY)
+    for name, top, face, size, colour in [('headline',56,'display',16,SOFT), ('credential',81,'medium',10.7,SKY)]:
+        value = t(DATA[name])
+        pt = min(size, size*(TEXT-96)/width(value,face,size))
+        assert pt > 9.4
+        cv.label(value,X,top,face,pt,colour)
     contacts = [(MAIL,'mailto:'+MAIL), ('sindakhenine.com',SITE)]
-    start = cv.label(t('Germany'),X,116,'body',9.5,SOFT)+14
-    for x, top, links in [(start, 116, contacts), (X, 132, LINKS)]:
+    start = cv.label(t('Germany'),X,104,'body',9.6,SOFT)+14
+    for x, top, links in [(start, 104, contacts), (X, 121, LINKS)]:
         for name, url in links:
-            x = cv.label(name,x,top,'medium',9.3,SKY,url)+13
-        assert x < W-X-88, 'Contact row overlaps portrait'
+            x = cv.label(name,x,top,'medium',9.6,SKY,url)+13
+        assert x < W-X-84, 'Contact row overlaps portrait'
     html.extend(['<header><img src="../public'+PHOTO+'" alt="Sinda Khenine">',
-                 '<h1>Sinda <i>Khenine.</i></h1>', '<b>'+escape(t(DATA['headline']))+'</b>',
-                 '<p>'+escape(t(DATA['founder']))+'<br>'+escape(t(DATA['credential']))+'</p>',t('Germany')+' &nbsp; '+
+                 '<h1>Sinda <i>Khenine</i></h1>', '<b>'+escape(t(DATA['headline']))+'</b>',
+                 '<p>'+escape(t(DATA['credential']))+'</p>',t('Germany')+' &nbsp; '+
                  ' &nbsp; '.join(link(a,b) for a,b in contacts)+'<br>'+
                  ' &nbsp; '.join(link(a,b) for a,b in LINKS)+'</header>'])
-    y = cv.paragraph(t(DATA['intro']),X,171,TEXT,11,15.7,color=INK)
-    html.append('<p>'+escape(t(DATA['intro']))+'</p>')
+    # The downloadable summary names the employer. The public page stays anonymous.
+    intro = t(DATA['cvIntro'])
+    y = cv.paragraph(intro,X,164,TEXT,10.8,15.2,color=INK)+3
+    html.append('<p>'+escape(intro)+'</p>')
     section(DATA['stackTitle'])
-    for item in DATA['stack']:
-        name,tools = t(item['area']),t(item['tools'])
-        cv.label(name,X,y,'medium',10,BLUE)
-        y = cv.paragraph(tools,X+110,y,TEXT-110,10.05,13.3,color=INK)+4
-        html.append(f'<p><b>{escape(name)}</b> &nbsp; {escape(tools)}</p>')
+    skill_rows(DATA['stack'])
     section(DATA['jobsTitle'])
-    for job in DATA['jobs']:
+    for index, job in enumerate(DATA['jobs']):
+        if index:
+            y += 2
         entry(job['title'])
         meta = f"{t(job['place'])}   /   {t(job['date'])}"
-        cv.label(meta,X,y,'medium',9.8,BLUE)
-        html.append('<strong>'+escape(meta)+'</strong>')
-        y += 16
-        details(job['bullets'],True)
-    section(DATA['venturesTitle'])
-    for venture in DATA['ventures']:
-        entry(venture['title'],t(venture['role']),venture['url'])
-        details(venture['bullets'])
-    foot(1)
+        cv.label(meta,X,y,'medium',10,BLUE)
+        html.append('<strong>'+escape(meta)+'</strong><ul>')
+        y += 17
+        for bullet in job['bullets']:
+            paragraph(bullet,bullet=True,gap=4)
+        html.append('</ul>')
+    foot()
 
     html.append('<div class="pagebreak"></div>')
-    cv.fill(NAVY,0,0,W,59)
-    cv.label('Sinda',X,16,'display',19,SOFT)
-    cv.label('Khenine.',X+width('Sinda','display',19)+5,14,'serif',22,SKY)
-    cv.label(MAIL,W-X-width(MAIL,'medium',10),23,'medium',10,SKY,'mailto:'+MAIL)
-    y = 68
-    section(DATA['proofTitle'])
-    for project in DATA['proof']:
-        entry(project['title'],url=cv.local(project['path']))
-        cv.label(project['stack'],X,y,'medium',9.7,MID)
-        html.append('<strong>'+escape(project['stack'])+'</strong>')
-        y += 16
-        details(project['bullets'])
-    section(DATA['outreachTitle'])
-    for role in DATA['outreach']:
-        entry(role['title'],url=cv.local(role['path']))
-        details(role['bullets'])
+    page = 2
+    cv.fill(NAVY,0,0,W,53)
+    cv.label('Sinda',X,15,'display',18,SOFT)
+    cv.label('Khenine',X+width('Sinda','display',18)+5,13,'serif',21,SKY)
+    cv.label(MAIL,W-X-width(MAIL,'medium',10),21,'medium',10,SKY,'mailto:'+MAIL)
+    y = 60
+    section(DATA['industrialTitle'])
+    for case in DATA['cases']:
+        entry(t(case['title']))
+        paragraph(case['brief'],gap=6)
+    section(DATA['highlightsTitle'])
+    for venture in reversed(DATA['ventures']):
+        entry(venture['title'],venture['url'],t(venture['role']))
+        paragraph(venture['bullets'][0],gap=6)
+    entry('One-Person AI Company',cv.local('/projects/one-person-ai-company'))
+    paragraph(DATA['shortResearch'])
+    y += 6
+    skill_rows(DATA['independentSkills'])
+    section(DATA['publications'])
+    paragraph(DATA['speakerBrief'])
+    paragraph(DATA['articleBrief'])
     section(DATA['educationTitle'])
-    for item in DATA['education']:
-        entry(item['title'])
-        details([t(item['place'])+' '+t(item['focus'])])
-    foot(2)
+    entry(t(DATA['education'][0]['title']))
+    paragraph(DATA['education'][0]['place'])
+    paragraph(DATA['educationShort'])
+    if DATA['languages']:
+        section(DATA['languagesTitle'])
+        paragraph(DATA['languages'])
+    foot()
     cv.pdf.save()
     if lang == 'en':
         (ROOT / 'resume/Sinda_Khenine_Resume.html').write_text('''<!doctype html>

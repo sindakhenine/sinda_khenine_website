@@ -1,3 +1,4 @@
+import {siteConfig} from "@/content/site/config";
 import Image from "next/image";
 import {setRequestLocale} from "next-intl/server";
 import {getCopy} from "@/i18n/server";
@@ -26,9 +27,9 @@ export default async function Speaking({params}: {params: Promise<{locale: strin
       <div>
         <p className="hx-greeting">{copy("Talks and workshops")}</p>
         <h1>{copy("Speaking")}</h1>
-        <p className="lede">{copy("My talks cover how AI agents choose sources and when they need permission to act. In workshops, developers write tests for code they build with Codex.")}</p>
+        <p className="lede">{copy("I bring examples from engineering teams to my talks on AI agents. In workshops, developers write tests for software they build with Codex.")}</p>
         <div className={styles.heroLinks}>
-          <a className="ab-text-link" href="mailto:founder@skatalystai.com">{copy("Invite me to speak")} <span aria-hidden="true">↗</span></a>
+          <a className="ab-text-link" href={`mailto:${siteConfig.email}`}>{copy("Invite me to speak")} <span aria-hidden="true">↗</span></a>
           <a className="ab-text-link" href="#conference-reel">{reel.watch} <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -61,6 +62,6 @@ export default async function Speaking({params}: {params: Promise<{locale: strin
       <TrackedLink className="button" href={conferenceProfile} target="_blank" rel="noopener noreferrer" eventName="conference_profile_clicked">{copy("View official ML Conference profile")}</TrackedLink>
     </div></section>
     <ConferenceVideo locale={locale}/>
-    <div className={`shell ${styles.contact}`}><div className="speaking-contact"><h2>{copy("Contact for speaking")}</h2><a className="button primary" href="mailto:founder@skatalystai.com">founder@skatalystai.com</a></div></div>
+    <div className={`shell ${styles.contact}`}><div className="speaking-contact"><h2>{copy("Contact for speaking")}</h2><a className="button primary" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></div></div>
   </div>;
 }

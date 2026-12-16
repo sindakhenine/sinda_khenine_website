@@ -1,29 +1,33 @@
-# Author Biography Package
+# Sinda Khenine
 
-## 35 words
+## Short biography
 
-Sinda Khenine is an AI and data engineer, founder of SKatalyst AI, conference speaker and author of *The Subconscious Architect*. Her work connects engineering clarity, systems thinking, authorship and practical human reflection.
+Sinda Khenine leads a team of three building industrial AI software for appliance engineers in Germany. She founded SKatalyst AI and Fistbump, speaks at MLCon and is the author of the forthcoming book *The Subconscious Architect*.
 
-## 75 words
+## Programme biography
 
-Sinda Khenine is an AI and data engineer, founder of SKatalyst AI, conference speaker and author of *The Subconscious Architect*. She builds systems that make complex information easier to understand, use and own. Her writing brings an engineer’s attention to structure into conversation with identity, reflection and gradual change, without reducing human experience to a technical problem.
+Sinda Khenine is a senior AI and data engineer based in Germany. She leads a team of three, working with laboratory staff to decide which parts of appliance testing can be automated. She also builds the software, including an AI agent that helps engineers search historical test reports. Sinda founded SKatalyst AI and Fistbump. She teaches developers to test generated code and has delivered six MLCon sessions in Berlin and Munich.
 
-## 150 words
+## Extended biography
 
-Sinda Khenine works across AI, data engineering, enterprise systems, entrepreneurship and independent publishing. She is the founder of SKatalyst AI, a conference speaker and the author of *The Subconscious Architect*. Across these areas, her focus is consistent: turning complex information and hidden structures into something people can understand, use and own. Her first book brings the discipline of systems thinking into a humane study of subconscious patterns, using architecture as a language for reflection rather than as a claim that people can be engineered. Sinda’s work is grounded in practice, careful observation and the belief that clarity should increase agency. She writes and speaks about technology, systems, identity, authorship and the patient work of building structures that serve the people living inside them.
+When an appliance testing tool was retired, years of engineering reports were still useful. Sinda Khenine built an AI agent to extract technical details from those reports and make the original passages available to engineers.
 
-## Full website biography
+Based in Germany, Sinda leads a team of three and takes responsibility for product priorities and project delivery. She has worked in data science and engineering since 2017, building Python and SQL pipelines, predictive models and reporting tools. Her work with engineers in the lab shapes the software she writes.
 
-Sinda Khenine is an AI and data engineer, founder, author and conference speaker. She works where complex systems meet human understanding: in data architecture and AI, in tools that make information usable, and in writing that gives readers a way to see structures that usually remain hidden.
+Sinda founded SKatalyst AI and Fistbump. Her independent research examines how agents select evidence, use tools and decide when to ask a person for approval. An OpenAI Codex Ambassador, she teaches developers to review generated software. She has delivered six MLCon sessions in Berlin and Munich and written for VibeKode. Her first book, *The Subconscious Architect*, is planned for 2027.
 
-She founded SKatalyst AI to pursue that work in a focused form. Alongside her engineering practice, she developed *The Subconscious Architect*, an independent publishing project built around the Living Blueprint,a five-layer language for examining inherited patterns without treating the self as an opponent.
+## Website biography
 
-The subjects differ, but the working principle is shared: good architecture makes complexity legible. Sinda’s professional and creative work asks how systems can return agency to the people who depend on them. Her future research section will document formal research interests and PhD activity when those details are confirmed.
+I started working in data science in 2017. I built forecasts and wrote Python and SQL to bring information together. In appliance engineering, I learned to start in the lab. How does a test get assigned? Where does someone have to enter the same information twice? Can an engineer find the report from an earlier test?
+
+Today I lead a team of three. I set priorities with the engineers who run appliance tests, design the software architecture and write the code that connects our data sources. One of my projects uses language models to extract technical information from historical reports. Engineers can search the resulting records and go back to the source.
+
+I founded SKatalyst AI and Fistbump. In my own research, I study how to give agents tools and permissions while keeping people in control of consequential decisions. I share what I learn through MLCon, technical workshops and writing. My first book, *The Subconscious Architect*, asks how the patterns we learned growing up shape the choices we make today.
 
 ## Speaker introduction
 
-Please welcome Sinda Khenine, an AI and data engineer, founder of SKatalyst AI, conference speaker and author of *The Subconscious Architect*. Her work explores how thoughtful architecture can turn complex systems into structures people can understand and use.
+An AI agent can quote a policy perfectly and still give a customer the wrong answer. Sinda Khenine uses examples like this to teach engineers how to check the sources and permissions behind an agent’s decisions. Sinda leads an industrial engineering software team in Germany, founded SKatalyst AI and Fistbump, and is an OpenAI Codex Ambassador.
 
-## Podcast-host introduction
+## Podcast introduction
 
-Today’s guest is Sinda Khenine, an AI and data engineer, founder of SKatalyst AI and author of *The Subconscious Architect*. We’ll talk about building trustworthy systems, making complexity legible and what engineering and authorship can teach each other.
+What happens to years of engineering knowledge when the software that held it disappears? Sinda Khenine worked on that problem in appliance engineering. She leads a team of three, builds AI tools for engineers and has founded two ventures, SKatalyst AI and Fistbump. Her forthcoming book, *The Subconscious Architect*, explores the rules we bring with us from childhood.

@@ -1,3 +1,5 @@
+import {Industry} from "@/components/Industry";
+import cv from "@/content/site/resume.json";
 import {setRequestLocale} from "next-intl/server";
 import {getCopy} from "@/i18n/server";
 import {createPageMetadata} from "@/lib/seo";
@@ -16,11 +18,11 @@ const featured=projects.filter(p=>p.featured);const reel=locale==="de"||locale==
       <div className="hx-copy">
         <p className="hx-greeting">{copy("Hello, I’m")}</p>
         <h1 className="hx-title"><span>Sinda</span> <span className="hx-surname">Khenine.</span></h1>
-        <p className="hx-role">{copy("AI Engineer. Founder. Innovator.")}</p>
+        <p className="hx-role">{copy(cv.headline)}</p>
         <div className="hx-topics">
+          <Link href="/projects#industrial">{copy("Industrial AI")}</Link>
           <Link href="/research">{copy("Research")}</Link>
           <Link href="/speaking">{copy("Speaking")}</Link>
-          <Link href="/about#training">{copy("Education")}</Link>
           <Link href="/about#ventures">{copy("Entrepreneurship")}</Link>
         </div>
       </div>
@@ -40,7 +42,7 @@ const featured=projects.filter(p=>p.featured);const reel=locale==="de"||locale==
       </div>
       <div className="hx-details">
         <p className="hx-note">
-          {copy("I explore what intelligence can become, engineer what it can do, and build technology that makes it useful.")}{" "}
+          {copy("I lead a team of three building software for engineers who test home appliances. I set priorities with the lab team and write code that helps them find answers in years of test reports.")}{" "}
           {copy("I founded ")}<TrackedLink href={siteConfig.companyUrl} eventName="skatalyst_link_clicked">SKatalyst AI</TrackedLink>
           {copy(" and launched ")}<Link href="/projects/fistbump">Fistbump</Link>.
         </p>
@@ -50,11 +52,12 @@ const featured=projects.filter(p=>p.featured);const reel=locale==="de"||locale==
     </div>
   </header>
   <nav className="shell home-chapters" aria-label={copy("Explore my work")}>
-    <Link href="#work"><span>{copy("Projects")}</span><small>{featured.length} {copy("case studies")}</small><span aria-hidden="true">↓</span></Link>
+    <Link href="/projects"><span>{copy("Projects")}</span><small>{cv.cases.length + projects.length} {copy("case studies")}</small><span aria-hidden="true">↓</span></Link>
     <Link href="/speaking"><span>{copy("Speaking")}</span><small>{events.length} {copy("conference talks")}</small><span aria-hidden="true">↗</span></Link>
     <Link href="/writing"><span>{copy("Writing")}</span><small>VibeKode</small><span aria-hidden="true">↗</span></Link>
     <Link href="#the-book"><span>{copy("The book")}</span><small>2027</small><span aria-hidden="true">↓</span></Link>
   </nav>
+  <Industry locale={locale} compact/>
   <FistbumpFeature locale={locale}/>
   <section id="my-story" className="featured-presentation home-film">
     <div className="shell">
@@ -75,7 +78,7 @@ const featured=projects.filter(p=>p.featured);const reel=locale==="de"||locale==
       </div>
     </div>
   </section>
-  <section className="home-projects" id="work"><div className="shell section-head" data-reveal><div><h2>{copy("Selected work")}</h2></div><Link href="/projects">{copy("All projects")} ↗</Link></div><div className="shell home-project-list">{featured.map((p,i)=>{const cover=p.slug==="one-person-ai-company"?{src:"/media/one-person-ai-company/control-live.jpg",alt:"One-Person AI Company control room: run clock, budget, live topology graph, agent cards and event stream.",width:3200,height:2000}:p.slug==="grok-arena"?{src:"/media/grok-arena/hero.jpg",alt:"Grok Arena control room with four agent robots in a 3D arena, HUDs and system-agent status.",width:3436,height:1858}:p.slug==="reha"?{src:"/media/reha/weekly-plan.jpg",alt:"Reha prototype: a three-week patient plan with meals, therapies and lectures per day.",width:2480,height:1560}:p.slug==="the-magical-book"?{src:"/media/magical-book/cover.jpg",alt:"The Magical Book: a guide holding a glowing open book in front of ten ancient civilizations.",width:1200,height:480}:{src:"/media/skatalyst/hero.jpg",alt:"SKatalyst AI recommending an architecture from a detected data inventory, with confidence and a transformation preview.",width:1980,height:1320};return <article className={`home-project home-project-${p.slug}`} key={p.slug} data-reveal data-glow><Link className="home-project-media" href={projectHref(p)} aria-label={copy(`Open ${p.title}`)}><Image src={cover.src} alt={copy(cover.alt)} width={cover.width} height={cover.height} sizes="(max-width: 820px) 100vw, 560px" loading="lazy" placeholder={p.slug==="the-magical-book"?"blur":"empty"} blurDataURL={p.slug==="the-magical-book"?magicalBookCoverBlur:undefined}/></Link><div className="home-project-copy"><p className="project-index-number" aria-hidden="true">{copy(String(i+1).padStart(2,"0"))}</p><div><h3>{copy(p.title)}</h3><p className="eyebrow">{copy(p.discipline)}</p><p className="home-project-tagline">{copy(p.tagline)}</p><p>{copy(p.summary)}</p><Link href={projectHref(p)}>{copy(p.slug==="the-magical-book"?"Explore the experiment →":p.slug==="reha"?"Read the case study →":p.slug==="grok-arena"?"Enter the case study →":p.slug==="one-person-ai-company"?"Enter the experiment →":"Explore SKatalyst AI →")}</Link></div></div></article>})}</div></section>
+  <section className="home-projects" id="work"><div className="shell section-head" data-reveal><div><h2>{copy("Independent work")}</h2></div><Link href="/projects">{copy("All projects")} ↗</Link></div><div className="shell home-project-list">{featured.map((p,i)=>{const cover=p.slug==="one-person-ai-company"?{src:"/media/one-person-ai-company/control-live.jpg",alt:"One-Person AI Company control room: run clock, budget, live topology graph, agent cards and event stream.",width:3200,height:2000}:p.slug==="grok-arena"?{src:"/media/grok-arena/hero.jpg",alt:"Grok Arena control room with four agent robots in a 3D arena, HUDs and system-agent status.",width:3436,height:1858}:p.slug==="reha"?{src:"/media/reha/weekly-plan.jpg",alt:"Reha prototype: a three-week patient plan with meals, therapies and lectures per day.",width:2480,height:1560}:p.slug==="the-magical-book"?{src:"/media/magical-book/cover.jpg",alt:"The Magical Book: a guide holding a glowing open book in front of ten ancient civilizations.",width:1200,height:480}:{src:"/media/skatalyst/hero.jpg",alt:"SKatalyst AI recommending an architecture from a detected data inventory, with confidence and a transformation preview.",width:1980,height:1320};return <article className={`home-project home-project-${p.slug}`} key={p.slug} data-reveal data-glow><Link className="home-project-media" href={projectHref(p)} aria-label={copy(`Open ${p.title}`)}><Image src={cover.src} alt={copy(cover.alt)} width={cover.width} height={cover.height} sizes="(max-width: 820px) 100vw, 560px" loading="lazy" placeholder={p.slug==="the-magical-book"?"blur":"empty"} blurDataURL={p.slug==="the-magical-book"?magicalBookCoverBlur:undefined}/></Link><div className="home-project-copy"><p className="project-index-number" aria-hidden="true">{copy(String(i+1).padStart(2,"0"))}</p><div><h3>{copy(p.title)}</h3><p className="eyebrow">{copy(p.discipline)}</p><p className="home-project-tagline">{copy(p.tagline)}</p><p>{copy(p.summary)}</p><Link href={projectHref(p)}>{copy(p.slug==="the-magical-book"?"Explore the experiment →":p.slug==="reha"?"Read the case study →":p.slug==="grok-arena"?"Enter the case study →":p.slug==="one-person-ai-company"?"Enter the experiment →":"Explore SKatalyst AI →")}</Link></div></div></article>})}</div></section>
   <BookFeature locale={locale}/>
   <section className="home-contact"><div className="shell home-contact-grid" data-reveal><div><p className="eyebrow">{copy("Get in touch")}</p><h2>{copy("What are you working on?")}</h2></div><div><p>{copy("If you’re building something with data or AI, or looking for a speaker, I’d like to hear about it.")}</p><Link className="button primary" href="/contact">{copy("Let’s talk")} <span aria-hidden="true">↗</span></Link><div className="home-socials"><a href={siteConfig.social.github} rel="me">GitHub ↗</a><a href={siteConfig.social.linkedin} rel="me">LinkedIn ↗</a><a href={siteConfig.social.x} rel="me">X ↗</a></div></div></div></section>
 </div>}

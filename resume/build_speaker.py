@@ -61,8 +61,11 @@ def build(lang):
     key(title,70,83,625)
     text('Sinda',65,150,630,86,'display',ink,'Title',step=127)
     text('Khenine.',65,279,630,98,'serif',accent,'Surname',step=163)
-    text(tr('AI Engineer. Founder. Innovator.','KI-Ingenieurin. Gründerin. Innovatorin.','Ingénieure en IA. Fondatrice. Innovatrice.'),
-         70,479,652,tr(26,23,22),'display',ink,'Identity')
+    end = text(tr('Senior AI Engineer.\nTechnical Leader. Founder.',
+                  'Senior KI-Ingenieurin.\nTechnische Leiterin. Gründerin.',
+                  'Ingénieure senior en IA.\nResponsable technique. Fondatrice.'),
+               70,437,650,24,'display',ink,'Identity',step=40)
+    assert end < 540
     text(tr('Conference talks and technical workshops','Konferenzvorträge und technische Workshops','Conférences et ateliers techniques'),70,549,650,19,name='Subtitle')
     text(deck.local('/speaking').removeprefix('https://'),70,639,646,16,'body',accent,'Website',deck.local('/speaking'))
 
@@ -73,12 +76,12 @@ def build(lang):
     image(ROOM,'MLCon Berlin, 2026',66,165,580,435)
     text(tr('MLCon Berlin, 19 November 2026','MLCon Berlin, 19. November 2026','MLCon Berlin, 19 novembre 2026'),66,617,587,14,'body',body,'Caption')
     x,w=699,518
-    y=text(tr('Sinda Khenine is an AI and data engineer based in Germany. She founded SKatalyst AI and launched Fistbump, where people follow AI news and find projects to join.',
-              'Sinda Khenine ist KI- und Dateningenieurin in Deutschland. Sie gründete SKatalyst AI und startete Fistbump. Dort finden Menschen KI-Nachrichten und Projekte zum Mitmachen.',
-              'Sinda Khenine est ingénieure en IA et en données en Allemagne. Elle a fondé SKatalyst AI et lancé Fistbump pour suivre l’actualité de l’IA et trouver des projets à rejoindre.'),x,166,w,18.5,'body',ink)
-    y=text(tr('An OpenAI Codex Ambassador and technical trainer, she has led six MLCon sessions in Berlin and Munich, including talks on how agents choose sources and when they need permission to act.',
-              'Als OpenAI Codex Ambassador und technische Trainerin hat sie sechs MLCon-Sessions in Berlin und München geleitet. Sie zeigt, wie Agenten Quellen wählen und wann sie eine Freigabe brauchen.',
-              'Ambassadrice OpenAI Codex et formatrice, elle a animé six sessions à MLCon, à Berlin et à Munich. Elle explique comment les agents choisissent leurs sources et quand ils doivent demander une autorisation.'),x,y+20,w,18.5)
+    y=text(tr('Sinda Khenine leads a team of three building software for appliance engineers in Germany. As Product Owner and Project Lead, she develops AI agents that extract information from test reports.',
+              'Sinda Khenine leitet ein dreiköpfiges Team für Software in der Hausgeräteentwicklung. Als Product Owner und Projektleiterin entwickelt sie KI-Agenten, die Daten aus Prüfberichten extrahieren.',
+              'En Allemagne, Sinda Khenine dirige une équipe de trois personnes dans l’électroménager. Product Owner et cheffe de projet, elle développe des agents IA qui extraient des données de rapports d’essai.'),x,166,w,18.5,'body',ink)
+    y=text(tr('She founded SKatalyst AI and Fistbump. An OpenAI Codex Ambassador and technical trainer, she has led six MLCon sessions in Berlin and Munich on AI copilots, context and agent permissions.',
+              'Sie gründete SKatalyst AI und Fistbump. Als OpenAI Codex Ambassador und Trainerin sprach sie in sechs MLCon-Sessions in Berlin und München über KI-Copiloten, Kontext und Berechtigungen.',
+              'Fondatrice de SKatalyst AI et de Fistbump, formatrice et OpenAI Codex Ambassador, elle a animé six sessions à la MLCon de Berlin et de Munich sur les copilotes IA, le contexte et les autorisations.'),x,y+20,w,18.5)
     assert y<606, (lang,2,y)
     action(tr('MLCon speaker profile','Profil bei der MLCon','Profil sur le site de MLCon'),x,615,w,PROFILE)
 

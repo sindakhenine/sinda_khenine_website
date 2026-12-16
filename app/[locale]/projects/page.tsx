@@ -1,9 +1,10 @@
+import {Industry} from "@/components/Industry";
 import {FistbumpFeature} from "@/components/fistbump/FistbumpFeature";
 import {setRequestLocale} from "next-intl/server";
 import {getCopy} from "@/i18n/server";
 import {createPageMetadata} from "@/lib/seo";
 import Image from "next/image";import {Link} from "@/i18n/navigation";import {projects,projectHref} from "@/content/projects/projects";import {LAST_UPDATED} from "@/content/site/config";import {magicalBookCoverBlur} from "@/content/projects/magicalBookBlur";
-export async function generateMetadata({params}: {params: Promise<{locale: string}>}) { const {locale} = await params; return createPageMetadata("/projects", {title: "Projects", description: "Explore Fistbump, SKatalyst AI and Sinda Khenine’s experiments in AI agents, data engineering and creative technology."}, locale); }
+export async function generateMetadata({params}: {params: Promise<{locale: string}>}) { const {locale} = await params; return createPageMetadata("/projects", {title: "Projects", description: "Sinda Khenine’s industrial AI work covers engineering reports, benchmarking and lab workflows. Explore four cases, SKatalyst AI and Fistbump."}, locale); }
 export default async function Projects({params}: {params: Promise<{locale: string}>}){
   const {locale} = await params; setRequestLocale(locale); const copy = getCopy(locale);
 
@@ -16,7 +17,12 @@ export default async function Projects({params}: {params: Promise<{locale: strin
     {project: magical, eyebrow: magical.discipline, statement: "ChronoAtlas, an interactive journey through ancient civilizations", summary: magical.summary, meta: ["10 civilizations", "23 experience states"], cta: "Explore the experiment →", status: ["Browser experiment"], open: "Open The Magical Book case study", label: "chronoatlas", image: {src: "/media/magical-book/cover.jpg", alt: "The Magical Book: a travelling guide holds an open, glowing book while the monuments of ten ancient civilizations rise behind him.", width: 1200, height: 480}, blur: magicalBookCoverBlur},
   ];
   return <div className="projects-page">
-    <header className="shell page-hero page-hero-editorial"><p className="eyebrow">{copy("Selected work ")}<span className="last-updated-inline">{copy("· Last updated ")}{copy(LAST_UPDATED)}</span></p><h1>{copy("Projects and experiments.")}</h1><p className="lede">{copy("I built Fistbump to follow AI research and find people to build with. In another experiment, I gave two agents 24 hours to investigate what companies get for their advertising spend.")}</p></header>
+    <header className="shell page-hero page-hero-editorial"><p className="eyebrow">{copy("Selected work ")}<span className="last-updated-inline">{copy("· Last updated ")}{copy(LAST_UPDATED)}</span></p><h1>{copy("Projects in industry and beyond")}</h1><p className="lede">{copy("My work starts with a question from the lab. What did we learn the last time we tested this? Below are four examples from industry, followed by my own products and experiments.")}</p></header>
+    <Industry locale={locale}/>
+    <header className="shell independent-heading" id="independent">
+      <p className="eyebrow">{copy("Independent work")}</p>
+      <h2>{copy("Products and experiments")}</h2>
+    </header>
     <FistbumpFeature locale={locale}/>
     <div className="shell pj-list">
       {cards.map((card, index) => <article className="pj-card" id={card.project.slug} key={card.project.slug} data-glow data-reveal>

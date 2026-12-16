@@ -1,18 +1,20 @@
+import contact from "./contact.json";
 import social from "./social.json";
 
 export const LAST_UPDATED = "December 2026";
 
 export const siteConfig = {
   name: "Sinda Khenine",
-  title: "Sinda Khenine | AI Engineer & Founder of SKatalyst AI",
+  title: "Sinda Khenine | Senior AI Engineer & Technical Leader",
   portrait: "/assets/about/sinda-khenine-portrait.jpg",
-  headline: "Senior AI, Data & Business Intelligence Engineer",
-  identity: "Founder of SKatalyst AI · ML Conference Speaker",
+  headline: "Senior Big Data & Business Intelligence Engineer",
+  identity: "Senior AI engineer, technical lead and founder.",
   lastUpdated: LAST_UPDATED,
   // Keep personal-site identity and canonicals stable in every environment.
   url: "https://sindakhenine.com",
-  description: "Sinda Khenine is an AI engineer and founder of SKatalyst AI and Fistbump. Explore her research on AI agents, conference talks and technical training.",
-  email: "founder@skatalystai.com",
+  description: "Sinda Khenine leads a team of three building industrial AI and data tools for appliance engineers. She founded SKatalyst AI and Fistbump and speaks at MLCon.",
+  email: contact.website,
+  founderEmail: contact.companies,
   companyUrl: "https://skatalystai.com",
   navigation: [["Home","/"],["About","/about"],["Projects","/projects"],["Speaking","/speaking"],["Writing","/writing"],["Book","/book"],["Resume","/resume"],["Contact","/contact"]] as const,
   social: { linkedin: social.linkedin, github: social.github, x: `https://x.com/${social.xHandle}`, xHandle: `@${social.xHandle}` },

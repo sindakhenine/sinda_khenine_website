@@ -1,6 +1,6 @@
 import {describe,it,expect,vi} from "vitest";import {submitContact,validateContact,type MailClient,type ContactField} from "../lib/email/contact";import {confirmSubscription,signToken,type PendingSubscription,type SubscriptionStore} from "../lib/email/subscription";
 const valid={name:"Ada Lovelace",email:"ada@example.com",subject:"Speaking inquiry",message:"Could we discuss a conference session?",sourcePage:"/contact",startedAt:Date.now()-3000};
-const env={RESEND_FROM_EMAIL:"founder@skatalystai.com",CONTACT_TO_EMAIL:"founder@skatalystai.com"};
+const env={RESEND_FROM_EMAIL:"hello@mail.sindakhenine.com",CONTACT_TO_EMAIL:"contact@sindakhenine.com"};
 describe("contact email",()=>{
   it("accepts the valid payload",()=>expect(validateContact(valid)).toMatchObject({errors:[],spam:false}));
   it.each(["name","email","subject","message"] as ContactField[])("rejects a missing %s",field=>expect(validateContact({...valid,[field]:undefined}).errors).toContain(field));

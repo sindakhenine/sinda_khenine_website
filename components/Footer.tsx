@@ -8,7 +8,8 @@ export function Footer(){
       <div className="shell footer-grid">
         <div>
           <p className="brand">{copy("Sinda Khenine")}</p>
-          <p>{copy("AI and data engineer, founder and speaker.")}</p>
+          <p>{copy(siteConfig.identity)}</p>
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
           <p className="last-updated">{copy("Last updated · ")}{copy(LAST_UPDATED)}</p>
         </div>
         <div>
@@ -20,7 +21,7 @@ export function Footer(){
         <div>
           <a href={fistbumpLinks.site}>Fistbump <span>· {copy("Live now")}</span></a>
           <a href={siteConfig.companyUrl}>SKatalyst AI <span>· {copy("Private beta")}</span></a>
-          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+          <a href={`mailto:${siteConfig.founderEmail}`}>{siteConfig.founderEmail}</a>
           <a href={siteConfig.social.github} rel="me">GitHub</a>
           <a href={siteConfig.social.linkedin} rel="me">LinkedIn</a>
           <a href={siteConfig.social.x} rel="me">X · {siteConfig.social.xHandle}</a>

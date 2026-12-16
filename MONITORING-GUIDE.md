@@ -1,6 +1,6 @@
 # Production monitoring guide
 
-The website uses Vercel Web Analytics, Vercel Runtime Logs and Observability, Resend delivery records, and the founder inbox. It does not include a custom analytics or contact administration dashboard.
+The website uses Vercel Web Analytics, Vercel Runtime Logs and Observability, Resend delivery records, and the website inbox. It does not include a custom analytics or contact administration dashboard.
 
 ## Vercel Web Analytics
 
@@ -31,10 +31,10 @@ Dashboard path: **Resend Dashboard > Emails**. Open an email to inspect status c
 
 Domain path: **Resend Dashboard > Domains > mail.sindakhenine.com**. Production sending is ready only when this page reports **Verified**.
 
-The contact route sends the founder notification to `founder@skatalystai.com`, sets Reply-To to the visitor address, and then sends a separate confirmation to the visitor.
+The contact route sends the website notification to `contact@sindakhenine.com`, sets Reply-To to the visitor address, and then sends a separate confirmation to the visitor.
 
 ## Founder inbox
 
-Inbox path: open the Gmail or Google Workspace mailbox for `founder@skatalystai.com`, then check **Inbox**, **Spam**, and any configured filters. Replying to a website inquiry should address the visitor because the notification uses their email as Reply-To.
+Inbox path: open the Gmail or Google Workspace mailbox for `contact@sindakhenine.com`, then check **Inbox**, **Spam**, and any configured filters. Replying to a website inquiry should address the visitor because the notification uses their email as Reply-To.
 
 If a Vercel log reports success but no inquiry is visible, look up its `resendEmailId` in Resend before resubmitting the form. A Resend delivered state confirms handoff to the recipient mail provider, while the inbox confirms that the message reached the expected mailbox view.

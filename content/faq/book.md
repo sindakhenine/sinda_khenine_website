@@ -22,7 +22,7 @@ The plan is for Sinda Khenine to narrate in her own voice. It has not been recor
 Manuscript and production design are complete. Human proofreading, platform previews and physical proofs remain.
 
 ## Where can I buy it?
-The book is in publication preparation. For publication inquiries, email founder@skatalystai.com.
+The book is in publication preparation. For publication inquiries, email contact@sindakhenine.com.
 
 ## Is there a workbook?
 A reader discussion guide is available on this website. A separate workbook is not currently offered.
@@ -31,4 +31,4 @@ A reader discussion guide is available on this website. A separate workbook is n
 No special tools are expected; a notebook and pen are sufficient for the manuscript exercises.
 
 ## How can I contact the author?
-For author contact, interviews and publication inquiries, email founder@skatalystai.com. Sending an inquiry does not subscribe you to a mailing list.
+For author contact, interviews and publication inquiries, email contact@sindakhenine.com. Sending an inquiry does not subscribe you to a mailing list.

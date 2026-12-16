@@ -1,5 +1,7 @@
 """Print styles shared by the resume and the speaker portfolio."""
 from io import BytesIO
+import json
+from datetime import datetime, timezone
 from pathlib import Path
 from os import environ
 from fontTools.ttLib import TTFont as SourceFont
@@ -12,10 +14,13 @@ from reportlab.lib.colors import HexColor
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
 SITE = 'https://sindakhenine.com'
-MAIL = 'founder@skatalystai.com'
+MAIL = json.loads((ROOT / 'content/site/contact.json').read_text())['website']
 PHOTO = '/assets/about/sinda-khenine-portrait.jpg'
 NAVY, INK, SOFT, BLUE, SKY, MID, FAINT = '#0e192c', '#122443', '#f8f9fc', '#194dc2', '#9dc5ff', '#4a5b74', '#b6c5dc'
 LOCALES = ('en', 'de', 'fr')
+# Reproducible PDF metadata follows the document edition instead of ReportLab's
+# invariant default date in 2000. Honour an explicit release timestamp in CI.
+environ.setdefault('SOURCE_DATE_EPOCH', str(int(datetime(2026, 12, 16, tzinfo=timezone.utc).timestamp())))
 
 
 def load_fonts():
@@ -76,6 +81,7 @@ class Page:
         self.w, self.h = size
         self.pdf = Canvas(str(path), pagesize=size, lang=lang, pageCompression=1, invariant=True)
         self.pdf.setAuthor('Sinda Khenine')
+        self.pdf.setCreator('Sinda Khenine | sindakhenine.com')
         self.pdf.setTitle('Sinda Khenine | '+title)
 
     def local(self, path):

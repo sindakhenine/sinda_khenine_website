@@ -1,3 +1,4 @@
+import cv from "@/content/site/resume.json";
 import {setRequestLocale} from "next-intl/server";
 import {getCopy} from "@/i18n/server";
 import {createPageMetadata, profileSchema, serializeJsonLd} from "@/lib/seo";
@@ -8,34 +9,27 @@ import {siteConfig} from "@/content/site/config";
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   return createPageMetadata("/about", {
-    title: "About · AI Engineer, Founder & Innovator",
-    description: "Meet Sinda Khenine, founder of SKatalyst AI and Fistbump. From her first computer to AI research, technical training and talks at MLCon.",
+    title: "About Sinda Khenine | Industrial AI and data engineering",
+    description: "From her first computer to leading an engineering team in Germany, Sinda Khenine builds industrial AI tools and founded SKatalyst AI and Fistbump.",
   }, locale);
 }
 
 const chapters = [
-  {
-    years: "2020 to present",
-    role: "Senior Big Data & Business Intelligence Engineer",
-    note: "Enterprise data platforms, business intelligence, machine learning and AI automation in an industrial environment.",
-  },
-  {
-    years: "2017 to 2020",
-    role: "Data Scientist, then Big Data Analyst",
-    note: "Forecasting, predictive modelling, consumer-feedback analysis and bringing together data from different sources.",
-  },
-  {
-    years: "2018 to 2020",
-    role: "Engineering degree, Big Data & Business Intelligence",
-    note: "École Polytechnique Internationale, following computer-science engineering studies at ESPRIT.",
-  },
+  ...cv.jobs.map(job => ({years:job.date, role:job.title, note:job.bullets.at(-1)!})),
+  {years:"2018 to 2020", role:cv.education[0].title, note:"École Polytechnique Internationale, following computer-science engineering studies at ESPRIT."},
 ];
 
 const roles = [
   {
     id: "engineering",
     title: "AI & Data Engineer",
-    note: "I design data platforms and build machine learning models for industrial teams.",
+    note: "I build databases, forecasting models and tools that let engineers search past appliance tests. One project brought years of technical reports back into use after the original software was retired.",
+    links: [["Industrial case studies", "/projects#industrial"]],
+  },
+  {
+    id: "leadership",
+    title: "Technical leadership",
+    note: "I lead a team of three. As Product Owner and Project Lead, I set priorities with the engineers who run appliance tests. I’m responsible for delivery, from the first architecture decisions to the code that connects our data sources.",
     links: [["Resume", "/resume"]],
   },
   {
@@ -84,7 +78,7 @@ export default async function About({params}: {params: Promise<{locale: string}>
       <div className="shell">
         <header className="ab-story-heading">
           <p className="ab-eyebrow">{copy("About me")}</p>
-          <p className="ab-role">{copy("AI Engineer, Founder & Innovator")}</p>
+          <p className="ab-role">{copy(cv.headline)}</p>
           <h1 id="about-title">{copy("It started with ")}<em>{copy("curiosity.")}</em></h1>
         </header>
 
@@ -106,7 +100,7 @@ export default async function About({params}: {params: Promise<{locale: string}>
           <div className="ab-story-copy">
             <p className="ab-story-lead">{copy("Long before AI agents, cloud platforms, or writing code for a living, there was a little girl sitting in front of a computer, fascinated by what it could do.")}</p>
             <p>{copy("That curiosity never really went away.")}</p>
-            <p>{copy("Years later, I became a data and business intelligence engineer, working with complex enterprise systems and seeing firsthand how difficult it can be to turn business data into something useful.")}</p>
+            <p>{copy("In 2017 I started working as a data scientist. I wrote Python and SQL to bring records together and build forecasts. Later, in appliance engineering, I saw how much time a good question could spend waiting for the right test report.")}</p>
             <p>{copy("That’s what led me to build ")}<a href={copy.href(siteConfig.companyUrl)}>{copy("SKatalyst AI")}</a>.</p>
             <p className="ab-story-reflection">{copy("The technology has changed.")}<br />{copy("The curiosity hasn’t.")}</p>
             <div className="ab-signature">
@@ -149,14 +143,14 @@ export default async function About({params}: {params: Promise<{locale: string}>
           <p className="ab-eyebrow">{copy("What I’m working on")}</p>
           <h2 id="about-work-title">{copy("How I work with AI agents")}</h2>
           <p>{copy("An agent can quote a policy word for word and still give the wrong answer. What if it found last year’s version?")}</p>
-          <p>{copy("That’s the kind of mistake I look for when I build with AI. I test how agents choose sources, pass work to each other and decide when to ask for help.")}</p>
+          <p>{copy(cv.technicalProfile)}</p>
           <div className="actions"><Link className="button primary" href="/projects">{copy("Explore my projects ")}<span aria-hidden="true">↗</span></Link></div>
         </div>
         <div className="ab-background">
           <h3>{copy("The engineering behind it")}</h3>
           <ol className="ab-chapters">{chapters.map(chapter => <li key={chapter.role}>
             <span className="ab-years">{copy(chapter.years)}</span>
-            <div><h4>{copy(chapter.role)}</h4><p>{copy(chapter.note)}</p></div>
+            <div><h4>{chapter.role === cv.education[0].title ? copy(chapter.role) : chapter.role}</h4><p>{copy(chapter.note)}</p></div>
           </li>)}</ol>
           <Link className="ab-text-link" href="/resume">{copy("View my full resume ")}<span aria-hidden="true">→</span></Link>
         </div>

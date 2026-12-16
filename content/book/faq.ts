@@ -29,7 +29,7 @@ export const bookFaq = [
   },
   {
     "question": "Where can I buy it?",
-    "answer": "Publication is planned for 2027. For release information, email founder@skatalystai.com."
+    "answer": "Publication is planned for 2027. For release information, email contact@sindakhenine.com."
   },
   {
     "question": "Is there a workbook?",
@@ -41,6 +41,6 @@ export const bookFaq = [
   },
   {
     "question": "How can I contact the author?",
-    "answer": "For author contact, interviews and publication inquiries, email founder@skatalystai.com. Sending an inquiry does not subscribe you to a mailing list."
+    "answer": "For author contact, interviews and publication inquiries, email contact@sindakhenine.com. Sending an inquiry does not subscribe you to a mailing list."
   }
 ] as const;

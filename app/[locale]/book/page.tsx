@@ -1,3 +1,4 @@
+import {siteConfig} from "@/content/site/config";
 import {setRequestLocale} from "next-intl/server";
 import {getCopy} from "@/i18n/server";
 import {canonicalUrl, createPageMetadata, entityIds, serializeJsonLd} from "@/lib/seo";
@@ -37,6 +38,6 @@ const schema={"@context":"https://schema.org","@type":"Book",name:"The Subconsci
 
   <section id="about-the-author" className="ink-section about-book-author"><div className="shell author-portrait-layout"><Image src="/assets/about/sinda-portrait-personal.jpg" alt={copy("Portrait of Sinda Khenine.")} width={400} height={400} sizes="(max-width: 800px) 88vw, 420px"/><div><p className="eyebrow">{copy("About the author")}</p><h2>{copy("Why I wrote this book.")}</h2><p>{copy("I wanted to understand how a rule we learned at home can still shape the way we work, love or argue years later. I used a house to tell that story, starting with the ground it stands on.")}</p><Link className="button" href="/about">{copy("About Sinda")}</Link></div></div></section>
 
-  <section><div className="shell publication-panel book-publication-close"><div><p className="eyebrow">{copy("Publication status")}</p><h2>{copy("Coming 2027")}</h2></div><div className="publication-cover-mark"><Image src="/assets/book_cover-720.jpg" alt={copy("Cover of The Subconscious Architect by Sinda Khenine.")} width={720} height={1152}/><a className="button primary" href={copy.href("mailto:founder@skatalystai.com?subject=Publication%20inquiry%20-%20The%20Subconscious%20Architect")}>{copy("Ask about publication")}</a></div></div></section>
+  <section><div className="shell publication-panel book-publication-close"><div><p className="eyebrow">{copy("Publication status")}</p><h2>{copy("Coming 2027")}</h2></div><div className="publication-cover-mark"><Image src="/assets/book_cover-720.jpg" alt={copy("Cover of The Subconscious Architect by Sinda Khenine.")} width={720} height={1152}/><a className="button primary" href={`mailto:${siteConfig.email}?subject=Publication%20inquiry%20-%20The%20Subconscious%20Architect`}>{copy("Ask about publication")}</a></div></div></section>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(schema)}}/>
   </>}

@@ -1,3 +1,4 @@
+import {siteConfig} from "@/content/site/config";
 import {setRequestLocale} from "next-intl/server";
 import {getCopy} from "@/i18n/server";
 import {createPageMetadata} from "@/lib/seo";
@@ -287,5 +288,5 @@ return <div className="sk-page">
     </div>
   </section>
 
-  <section className="sk-close"><div className="shell"><p className="sk-index">{copy("Next")}</p><h2>{copy("More projects.")}</h2><div className="actions"><TrackedLink className="button primary sk-button" href="https://skatalystai.com" eventName="skatalyst_link_clicked" target="_blank" rel="noreferrer">{copy("Visit SKatalyst AI")}</TrackedLink><Link className="button sk-button-ghost" href="/projects/the-magical-book">{copy("Next: The Magical Book →")}</Link></div></div></section>
+  <section className="sk-close"><div className="shell"><p className="sk-index">{copy("Next")}</p><h2>{copy("More projects.")}</h2><div className="actions"><TrackedLink className="button primary sk-button" href="https://skatalystai.com" eventName="skatalyst_link_clicked" target="_blank" rel="noreferrer">{copy("Visit SKatalyst AI")}</TrackedLink><a href={`mailto:${siteConfig.founderEmail}`}>{siteConfig.founderEmail}</a><Link className="button sk-button-ghost" href="/projects/the-magical-book">{copy("Next: The Magical Book →")}</Link></div></div></section>
 </div>}

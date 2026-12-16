@@ -14,7 +14,7 @@ export async function generateMetadata({params}: Props) {
   const {locale} = await params;
   return createPageMetadata("/resume", {
     title: "Resume",
-    description: "Sinda Khenine’s technical résumé covers AI agents, industrial data engineering, Fistbump, SKatalyst AI and her work as an OpenAI Codex Ambassador.",
+    description: "Sinda Khenine’s CV covers industrial AI, Python, SQL, technical leadership and product ownership, plus her work as a founder and MLCon speaker.",
   }, locale);
 }
 
@@ -36,7 +36,7 @@ export default async function Resume({params}: Props) {
         <ProfileDownloads locale={locale} kind="resume"/>
         <SocialLinks/>
       </div>
-      <Image src={siteConfig.portrait} alt={copy("Portrait of Sinda Khenine.")} width={1200} height={1599}
+      <Image src={cv.portrait} alt={copy("Portrait of Sinda Khenine.")} width={1086} height={1448}
         sizes="(max-width: 760px) 90vw, (max-width: 1100px) 39vw, 430px" priority/>
     </header>
     <section className="shell resume-grid">
@@ -46,15 +46,25 @@ export default async function Resume({params}: Props) {
           <dt>{copy(group.area)}</dt>
           <dd>{copy(group.tools)}</dd>
         </div>)}</dl>
+        <h3>{copy(cv.ventureSkills)}</h3>
+        <dl>{cv.independentSkills.map(group => <div key={group.area}>
+          <dt>{copy(group.area)}</dt>
+          <dd>{copy(group.tools)}</dd>
+        </div>)}</dl>
       </aside>
       <div className="resume-chronology">
         <h2>{copy(cv.jobsTitle)}</h2>
         {cv.jobs.map(job => <article className="timeline-item" key={job.date}>
           <p className="eyebrow">{copy(job.date)}</p>
           <div>
-            <h3>{copy(job.title)}</h3>
+            <h3>{job.title}</h3>
             {job.bullets.map(line => <p key={line}>{copy(line)}</p>)}
           </div>
+        </article>)}
+        <h2>{copy(cv.industrialTitle)}</h2>
+        {cv.cases.map(item => <article className="cv-project" key={item.id}>
+          <h3><Link href={`/projects#${item.id}`}>{copy(item.title)}</Link></h3>
+          <p>{copy(item.brief)}</p>
         </article>)}
         <h2>{copy(cv.venturesTitle)}</h2>
         {cv.ventures.map(venture => <article className="timeline-item" key={venture.path}>
@@ -82,6 +92,7 @@ export default async function Resume({params}: Props) {
           <h3>{copy(study.title)}</h3>
           <p>{copy(study.place)} {copy(study.focus)}</p>
         </article>)}
+        {cv.languages && <div className="cv-project"><h3>{copy(cv.languagesTitle)}</h3><p>{copy(cv.languages)}</p></div>}
       </div>
     </section>
   </div>;
