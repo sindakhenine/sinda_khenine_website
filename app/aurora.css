@@ -121,7 +121,7 @@ html[data-scrolled] .site-header.shell { box-shadow: 0 12px 24px -24px #0e203c66
 :is(.project-card,.writing-card){background:var(--card);border-radius:var(--radius);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 :is(.project-card,.writing-card):hover{border-color:color-mix(in srgb,var(--copper) 60%,var(--line));box-shadow:var(--shadow)}
 .writing-card.featured{background:var(--paper2)}
-:is(.talk-grid article,.berlin-session-grid article,.book-principles article,.reader-cards article,.research-plan,.formats-panel,.case-grid aside,.mock-notice,.project-feature,.project-flagship-image,.conference-video-frame,.home-film-frame,.hero-media){border-radius:var(--radius)}
+:is(.talk-grid article,.berlin-session-grid article,.book-principles article,.reader-cards article,.research-plan,.formats-panel,.case-grid aside,.mock-notice,.project-feature,.project-flagship-image,.home-film-frame,.hero-media){border-radius:var(--radius)}
 .mock-notice{border-left-width:1px;border:1px solid var(--line)}
 .project-flagship-image,.project-flagship:nth-child(2) .project-flagship-image{box-shadow:var(--shadow)}
 :is(.tech-list span,.event-status,.project-feature-meta span){border-radius:999px}

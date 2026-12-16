@@ -3,6 +3,7 @@ import {setRequestLocale} from "next-intl/server";
 import {getCopy} from "@/i18n/server";
 import {createPageMetadata} from "@/lib/seo";
 import {ProfileDownloads} from "@/components/ProfileDownloads";
+import film from "@/content/speaking/film.json";
 import {ConferenceVideo} from "@/components/ConferenceVideo";
 import {TrackedLink} from "@/components/TrackedLink";
 import {berlinPhotos, conferenceProfile, events} from "@/content/speaking/events";
@@ -18,6 +19,7 @@ export default async function Speaking({params}: {params: Promise<{locale: strin
   const {locale} = await params;
   setRequestLocale(locale);
   const copy = getCopy(locale);
+  const reel = film[locale === "de" || locale === "fr" ? locale : "en"];
   const date = new Intl.DateTimeFormat(locale, {day:"numeric", month:"long", year:"numeric", timeZone:"UTC"});
   return <div className="speaking-page plain-surface">
     <header className="shell speaking-page-hero page-hero page-hero-editorial">
@@ -25,7 +27,10 @@ export default async function Speaking({params}: {params: Promise<{locale: strin
         <p className="hx-greeting">{copy("Talks and workshops")}</p>
         <h1>{copy("Speaking")}</h1>
         <p className="lede">{copy("My talks cover how AI agents choose sources and when they need permission to act. In workshops, developers write tests for code they build with Codex.")}</p>
-        <a className="ab-text-link" href="mailto:founder@skatalystai.com">{copy("Invite me to speak")} <span aria-hidden="true">↗</span></a>
+        <div className={styles.heroLinks}>
+          <a className="ab-text-link" href="mailto:founder@skatalystai.com">{copy("Invite me to speak")} <span aria-hidden="true">↗</span></a>
+          <a className="ab-text-link" href="#conference-reel">{reel.watch} <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <ProfileDownloads locale={locale} kind="speaker"/>
     </header>
@@ -55,7 +60,7 @@ export default async function Speaking({params}: {params: Promise<{locale: strin
       </article>)}</div>
       <TrackedLink className="button" href={conferenceProfile} target="_blank" rel="noopener noreferrer" eventName="conference_profile_clicked">{copy("View official ML Conference profile")}</TrackedLink>
     </div></section>
-    <section className="conference-reel-section plain-surface"><div className="wide-shell"><div className="section-head"><div><p className="eyebrow">{copy("Conference reel")}</p><h2>{copy("A look at my talks.")}</h2></div></div><ConferenceVideo/></div></section>
+    <ConferenceVideo locale={locale}/>
     <div className={`shell ${styles.contact}`}><div className="speaking-contact"><h2>{copy("Contact for speaking")}</h2><a className="button primary" href="mailto:founder@skatalystai.com">founder@skatalystai.com</a></div></div>
   </div>;
 }

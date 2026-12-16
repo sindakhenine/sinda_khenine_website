@@ -14,7 +14,6 @@ export const clientCopy = [
   "Enter your email address.", "Enter a valid email address.", "Invalid source page.",
   "Ground", "What you were built on", "Frame", "Beliefs that hold the weight", "Wiring", "Emotional circuitry",
   "Rooms", "Patterns lived every day", "Facade", "The self shown outside", "Living Blueprint layers",
-  "Sinda Khenine conference reel poster", "Sinda Khenine conference reel",
   "Your browser cannot play this video.", "Your browser cannot play this video. Use the static poster image instead.",
   "Static image shown because reduced motion is enabled.",
 ] as const;

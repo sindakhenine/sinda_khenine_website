@@ -1,0 +1,125 @@
+{
+  "en": {
+    "intro": "At MLCon Berlin I gave the room a minute to spot a mistake. An AI agent had agreed to take back a dishwasher after 45 days. What had it missed?",
+    "challenge": "Try the Berlin exercise",
+    "standfirst": "The agent could quote the returns policy word for word. It had the wrong edition. In my VibeKode article I look at how to choose which documents reach a model, who can read them and when to exclude them.",
+    "demo": {
+      "label": "Days since purchase",
+      "day": "Day",
+      "old": "Expired policy",
+      "current": "Current policy",
+      "limits": ["60 days", "30 days"],
+      "yes": "Accepted",
+      "no": "Declined",
+      "results": [
+        "Both versions allow the return. A test on this day would miss the bug.",
+        "The old policy says yes. The current one says no. The agent needs the right version.",
+        "Both versions reject the return. Try a day between 31 and 60 to see where they disagree."
+      ]
+    },
+    "notes": "Engineering notes",
+    "reports": {
+      "title": "The agent kept editing the same report",
+      "body": [
+        "I gave two agents 24 hours to research a marketplace. Three drafts of the same report went from 9,491 characters to 7,338 to 6,714. I checked the log. No new evidence had come in.",
+        "A timer kept asking the model what to do next. Each call cost money. I added a check for new information before calling the model. After that, the system skipped 165 calls and made two.",
+        "What did we learn since the last call that makes the next one worth paying for?"
+      ],
+      "link": "Read the 24-hour experiment"
+    },
+    "validation": {
+      "title": "How can coverage be 100% with zero tests run?",
+      "body": [
+        "One of my SKatalyst AI reports shows all 15 metrics covered. A few lines down, the number of checks run is zero. Both figures are right.",
+        "The system had worked out how to check each metric against the source data. In this run it had only prepared the report. It hadn’t tested the generated app yet.",
+        "I want to know which numbers the app actually returned and what I got when I calculated them independently. Until I have both, the result is pending."
+      ],
+      "link": "See the validation report"
+    },
+    "archive": "Six sessions in Berlin and Munich",
+    "program": "Session pages",
+    "speaker": "Speaking and workshops"
+  },
+  "de": {
+    "intro": "Auf der MLCon Berlin hatte das Publikum eine Minute Zeit, den Fehler zu finden. Ein KI-Agent hatte der Rückgabe eines Geschirrspülers nach 45 Tagen zugestimmt. Was hatte er übersehen?",
+    "challenge": "Die Berliner Aufgabe ausprobieren",
+    "standfirst": "Der Agent konnte die Rückgaberegeln wörtlich zitieren. Er hatte die falsche Fassung erwischt. In meinem Artikel für VibeKode geht es darum, welche Dokumente ein Modell erhält, wer sie lesen darf und wann sie aussortiert werden sollten.",
+    "demo": {
+      "label": "Tage seit dem Kauf",
+      "day": "Tag",
+      "old": "Alte Regelung",
+      "current": "Aktuelle Regelung",
+      "limits": ["60 Tage", "30 Tage"],
+      "yes": "Akzeptiert",
+      "no": "Abgelehnt",
+      "results": [
+        "Beide Fassungen erlauben die Rückgabe. Ein Test an diesem Tag würde den Fehler übersehen.",
+        "Nach der alten Regelung ist die Rückgabe möglich, nach der aktuellen zu spät. Der Agent braucht die richtige Fassung.",
+        "Beide Fassungen schließen die Rückgabe aus. Zwischen Tag 31 und Tag 60 unterscheiden sich die Antworten."
+      ]
+    },
+    "notes": "Notizen aus der Praxis",
+    "reports": {
+      "title": "Der Agent schrieb denselben Bericht immer wieder um",
+      "body": [
+        "Ich gab zwei Agenten 24 Stunden, um einen Marktplatz zu untersuchen. Der erste Entwurf hatte 9.491 Zeichen, der zweite 7.338 und der dritte 6.714. Im Protokoll sah ich, dass keine neuen Erkenntnisse dazugekommen waren.",
+        "Ein Timer fragte das Modell regelmäßig, was als Nächstes zu tun sei. Jeder Aufruf kostete Geld. Ich änderte den Code so, dass er vor jedem Aufruf prüft, ob sich etwas geändert hat. Danach übersprang das System 165 Aufrufe und führte zwei aus.",
+        "Wenn ich heute ein Protokoll lese, suche ich nach der neuen Beobachtung, die den nächsten kostenpflichtigen Aufruf rechtfertigt."
+      ],
+      "link": "Zum 24-Stunden-Experiment"
+    },
+    "validation": {
+      "title": "100 % Abdeckung, aber kein einziger Test?",
+      "body": [
+        "In einem meiner Berichte von SKatalyst AI sind alle 15 Kennzahlen abgedeckt. Ein paar Zeilen weiter steht, dass keine einzige Prüfung ausgeführt wurde. Beide Angaben stimmen.",
+        "Das System hatte für jede Kennzahl festgelegt, wie sie mit den Quelldaten abzugleichen ist. In diesem Durchlauf hatte es lediglich den Bericht vorbereitet. Die generierte App war noch ungeprüft.",
+        "Ich will wissen, welche Werte die App tatsächlich liefert und was meine unabhängige Berechnung ergibt. Bis mir beides vorliegt, bleibt das Ergebnis offen."
+      ],
+      "link": "Zum Prüfbericht"
+    },
+    "archive": "Sechs Vorträge in Berlin und München",
+    "program": "Konferenzprogramm",
+    "speaker": "Vorträge und Workshops"
+  },
+  "fr": {
+    "intro": "À la MLCon de Berlin, j’ai donné une minute au public pour repérer une erreur. Un agent IA avait accepté le retour d’un lave-vaisselle après 45 jours. Qu’est-ce qui lui avait échappé ?",
+    "challenge": "Essayer l’exercice de Berlin",
+    "standfirst": "L’agent pouvait citer les conditions de retour mot pour mot. Il avait lu la mauvaise version. Dans mon article pour VibeKode, j’explique comment choisir les documents à transmettre au modèle, qui peut les consulter et quand les écarter.",
+    "demo": {
+      "label": "Jours depuis l’achat",
+      "day": "Jour",
+      "old": "Ancienne règle",
+      "current": "Règle actuelle",
+      "limits": ["60 jours", "30 jours"],
+      "yes": "Accepté",
+      "no": "Refusé",
+      "results": [
+        "Les deux versions autorisent le retour. Un test à cette date passerait à côté de l’erreur.",
+        "L’ancienne règle autorise le retour. La règle actuelle le refuse. L’agent a besoin de la bonne version.",
+        "Les deux versions refusent le retour. Choisissez un jour entre le 31ᵉ et le 60ᵉ pour voir la différence."
+      ]
+    },
+    "notes": "Notes de terrain",
+    "reports": {
+      "title": "L’agent réécrivait sans cesse le même rapport",
+      "body": [
+        "J’ai donné 24 heures à deux agents pour étudier une place de marché. Le rapport est passé de 9 491 caractères à 7 338, puis à 6 714. J’ai vérifié le journal. Aucune nouvelle donnée n’était arrivée.",
+        "À intervalles réguliers, le système demandait au modèle quoi faire ensuite. Chaque appel était payant. J’ai modifié le code pour vérifier ce qui avait changé depuis le dernier appel. Le système a ensuite évité 165 appels et en a effectué deux.",
+        "Aujourd’hui, quand je lis le journal d’un agent, je cherche l’observation qui justifiait de payer pour l’appel suivant."
+      ],
+      "link": "Lire le récit des 24 heures"
+    },
+    "validation": {
+      "title": "100 % de couverture et aucun test exécuté ?",
+      "body": [
+        "L’un de mes rapports SKatalyst AI indique que les 15 indicateurs sont couverts. Quelques lignes plus bas, le nombre de contrôles exécutés est de zéro. Les deux chiffres sont exacts.",
+        "Le système avait déterminé comment vérifier chaque indicateur à partir des données sources. Lors de cette exécution, il avait seulement préparé le rapport. Il n’avait pas encore testé l’application générée.",
+        "Je veux connaître les valeurs que renvoie l’application et les comparer à celles que j’obtiens par un calcul indépendant. Tant que je n’ai pas les deux, le résultat reste en attente."
+      ],
+      "link": "Voir le rapport de validation"
+    },
+    "archive": "Six sessions à Berlin et à Munich",
+    "program": "Programme des conférences",
+    "speaker": "Conférences et ateliers"
+  }
+}
