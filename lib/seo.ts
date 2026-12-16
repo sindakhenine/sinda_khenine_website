@@ -28,7 +28,7 @@ export function createPageMetadata(path: string, {title, description, image = si
       alternateLocale: locales.filter(language => language !== locale).map(language => ({en: "en_US", de: "de_DE", fr: "fr_FR"}[language])),
       images: [{url: canonicalUrl(image)}],
     },
-    twitter: {card: "summary_large_image", title: fullTitle, description, images: [canonicalUrl(image)]},
+    twitter: {card: "summary_large_image", creator: siteConfig.social.xHandle, title: fullTitle, description, images: [canonicalUrl(image)]},
   };
 }
 

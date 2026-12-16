@@ -1,3 +1,5 @@
+import social from "./social.json";
+
 export const LAST_UPDATED = "December 2026";
 
 export const siteConfig = {
@@ -13,7 +15,7 @@ export const siteConfig = {
   email: "founder@skatalystai.com",
   companyUrl: "https://skatalystai.com",
   navigation: [["Home","/"],["About","/about"],["Projects","/projects"],["Speaking","/speaking"],["Writing","/writing"],["Book","/book"],["Resume","/resume"],["Contact","/contact"]] as const,
-  social: { linkedin: "https://www.linkedin.com/in/sinda-khenine-67545614b/", x: "https://x.com/SKatalystAI", github: "https://github.com/sindakhenine" },
+  social: { linkedin: social.linkedin, github: social.github, x: `https://x.com/${social.xHandle}`, xHandle: `@${social.xHandle}` },
   resumeFiles: { en: "/Sinda_Khenine_Resume.pdf", de: "/Sinda_Khenine_Lebenslauf.pdf", fr: "/Sinda_Khenine_CV.pdf" },
   speakerFiles: { en: "/Sinda_Khenine_Speaker_EN.pdf", de: "/Sinda_Khenine_Speaker_DE.pdf", fr: "/Sinda_Khenine_Speaker_FR.pdf" },
   newsletterProvider: "disabled-pending-double-opt-in",

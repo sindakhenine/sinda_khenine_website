@@ -23,7 +23,7 @@ export function Footer(){
           <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
           <a href={siteConfig.social.github} rel="me">GitHub</a>
           <a href={siteConfig.social.linkedin} rel="me">LinkedIn</a>
-          <a href={siteConfig.social.x} rel="me">{copy("X · @SKatalystAI")}</a>
+          <a href={siteConfig.social.x} rel="me">X · {siteConfig.social.xHandle}</a>
         </div>
       </div>
     </footer>

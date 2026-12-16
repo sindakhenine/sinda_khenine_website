@@ -6,6 +6,15 @@ import {getCopy} from "../i18n/server";
 import {locales, localizedPath} from "../i18n/routing";
 
 describe("public CV and speaker downloads", () => {
+  it("keeps the X profile in every CV in sync with the website", () => {
+    const url = siteConfig.social.x;
+    for (const path of Object.values(siteConfig.resumeFiles)) {
+      expect(readFileSync(`public${path}`, "latin1")).toContain(`/URI (${url})`);
+    }
+    expect(readFileSync("resume/Sinda_Khenine_Resume.html", "utf8"))
+      .toContain(`href="${url}">X · ${siteConfig.social.xHandle}</a>`);
+  });
+
   it.each(locales)("serves real static PDFs for %s", locale => {
     const paths = [siteConfig.resumeFiles[locale], siteConfig.speakerFiles[locale]];
     for (const path of paths) {

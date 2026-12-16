@@ -6,8 +6,9 @@ from brand import (ROOT, PUBLIC, SITE, MAIL, PHOTO, NAVY, INK, SOFT, BLUE, SKY, 
                    LOCALES, Page, width, load_fonts)
 
 FILES = {'en':'Sinda_Khenine_Resume.pdf','de':'Sinda_Khenine_Lebenslauf.pdf','fr':'Sinda_Khenine_CV.pdf'}
-LINKS = [('LinkedIn','https://www.linkedin.com/in/sinda-khenine-67545614b/'),
-         ('GitHub','https://github.com/sindakhenine'),('X','https://x.com/SKatalystAI')]
+SOCIAL = json.loads((ROOT / 'content/site/social.json').read_text())
+LINKS = [('LinkedIn', SOCIAL['linkedin']), ('GitHub', SOCIAL['github']),
+         ('X · @' + SOCIAL['xHandle'], 'https://x.com/' + SOCIAL['xHandle'])]
 DATA = json.loads((ROOT / 'content/site/resume.json').read_text())
 W,H = A4
 X = 37
@@ -88,15 +89,17 @@ def build(lang):
     cv.label(t(DATA['headline']),X,57,'display',15.8,SOFT)
     cv.label(t(DATA['founder']),X,82,'medium',10.7,SKY)
     cv.label(t(DATA['credential']),X,98,'medium',10.7,FAINT)
-    x = cv.label(t('Germany'),X,123,'body',9.5,SOFT)+14
-    contacts = [(MAIL,'mailto:'+MAIL), ('sindakhenine.com',SITE), *LINKS]
-    for name,url in contacts:
-        x = cv.label(name,x,123,'medium',9.3,SKY,url)+13
-    assert x < W-X-88, 'Contact row overlaps portrait'
+    contacts = [(MAIL,'mailto:'+MAIL), ('sindakhenine.com',SITE)]
+    start = cv.label(t('Germany'),X,116,'body',9.5,SOFT)+14
+    for x, top, links in [(start, 116, contacts), (X, 132, LINKS)]:
+        for name, url in links:
+            x = cv.label(name,x,top,'medium',9.3,SKY,url)+13
+        assert x < W-X-88, 'Contact row overlaps portrait'
     html.extend(['<header><img src="../public'+PHOTO+'" alt="Sinda Khenine">',
                  '<h1>Sinda <i>Khenine.</i></h1>', '<b>'+escape(t(DATA['headline']))+'</b>',
                  '<p>'+escape(t(DATA['founder']))+'<br>'+escape(t(DATA['credential']))+'</p>',t('Germany')+' &nbsp; '+
-                 ' &nbsp; '.join(link(a,b) for a,b in contacts)+'</header>'])
+                 ' &nbsp; '.join(link(a,b) for a,b in contacts)+'<br>'+
+                 ' &nbsp; '.join(link(a,b) for a,b in LINKS)+'</header>'])
     y = cv.paragraph(t(DATA['intro']),X,171,TEXT,11,15.7,color=INK)
     html.append('<p>'+escape(t(DATA['intro']))+'</p>')
     section(DATA['stackTitle'])

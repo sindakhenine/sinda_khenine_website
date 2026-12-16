@@ -15,6 +15,6 @@ export function SocialLinks({className = "social-links"}: {className?: string}) 
   return <div className={className}>
     <a href={siteConfig.social.github} rel="me noopener" target="_blank" aria-label="GitHub" title="GitHub"><SocialIcon name="github"/></a>
     <a href={siteConfig.social.linkedin} rel="me noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn"><SocialIcon name="linkedin"/></a>
-    <a href={siteConfig.social.x} rel="me noopener" target="_blank" aria-label="X" title="X"><SocialIcon name="x"/></a>
+    <a href={siteConfig.social.x} rel="me noopener" target="_blank" aria-label={`X · ${siteConfig.social.xHandle}`} title={siteConfig.social.xHandle}><SocialIcon name="x"/></a>
   </div>;
 }
