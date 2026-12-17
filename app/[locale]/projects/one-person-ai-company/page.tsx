@@ -3,7 +3,7 @@ import {getCopy} from "@/i18n/server";
 import {useCopy} from "@/i18n/use-copy";
 import {createPageMetadata} from "@/lib/seo";
 import Image from "next/image";import {Link} from "@/i18n/navigation";import {MagicalBookDemo,WatchDemoButton} from "@/components/MagicalBookDemo";
-export async function generateMetadata({params}: {params: Promise<{locale: string}>}) { const {locale} = await params; return createPageMetadata("/projects/one-person-ai-company", {title: "One-Person AI Company", description: "Sinda Khenine’s 24-hour experiment in AI orchestration with OpenClaw, Grok Bot and PostgreSQL. Read the results, human interventions and lessons."}, locale); }
+export async function generateMetadata({params}: {params: Promise<{locale: string}>}) { const {locale} = await params; return createPageMetadata("/projects/one-person-ai-company", {title: "One-Person AI Company", description: "Sinda Khenine’s 24-hour experiment in AI orchestration with OpenClaw, Grok Bot and PostgreSQL. Read the results, human interventions and lessons.", image: "/media/one-person-ai-company/preview.jpg"}, locale); }
 const M="/media/one-person-ai-company";
 type ShotProps={src:string;w:number;h:number;alt:string;path:string;cap?:string;sizes?:string;priority?:boolean};
 function Shot({src,w,h,alt,path,cap,sizes="(max-width:900px) 100vw, 60vw",priority}:ShotProps){
