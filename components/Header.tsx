@@ -1,5 +1,6 @@
 "use client";
 import {useLocale} from "next-intl";
+import Image from "next/image";
 import {Link, usePathname} from "@/i18n/navigation";
 import {localizedPath} from "@/i18n/routing";
 import {useCopy} from "@/i18n/use-copy";
@@ -18,6 +19,10 @@ export function Header() {
     <Link className="brand" href="/"><span className="brand-mark" aria-hidden="true">SK</span>Sinda Khenine</Link>
     <nav className="desktop-navigation" aria-label={copy("Primary navigation")}>{links}</nav>
     <div className="header-preferences">
+      <a className="header-arcade" href={siteConfig.arcadeUrl} lang="en" target="_blank" rel="noopener noreferrer">
+        <Image src="/assets/arcade/arcade.svg" alt="" width={32} height={32} unoptimized/>
+        <span>Sinda&apos;s <span>3D Arcade</span></span>
+      </a>
       <nav className="language-switcher" aria-label={copy("Language")}>
         {([['en', 'English'], ['de', 'Deutsch'], ['fr', 'Français']] as const).map(([language, name]) => <a key={language} href={localizedPath(pathname, language)} hrefLang={language} lang={language} aria-label={name} aria-current={locale === language ? "true" : undefined} onClick={event => { event.currentTarget.href = localizedPath(pathname, language) + window.location.search + window.location.hash; }}>{language.toUpperCase()}</a>)}
       </nav>

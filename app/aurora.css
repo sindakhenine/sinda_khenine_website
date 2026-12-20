@@ -74,11 +74,34 @@ html[data-scrolled] .site-header.shell { box-shadow: 0 12px 24px -24px #0e203c66
 .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display),system-ui,sans-serif;font-weight:600;font-size:1.06rem;letter-spacing:-.02em}
 .brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--grad-btn);color:var(--on-action);font-family:var(--font-mono),monospace;font-size:.66rem;font-weight:500;letter-spacing:.02em;}
 .site-header .desktop-navigation{gap:2px;font-size:.86rem}
-.site-header .desktop-navigation a{padding:8px 12px;border-radius:999px;transition:background .2s ease,color .2s ease}
+.site-header .desktop-navigation a{padding:8px;border-radius:999px;white-space:nowrap;transition:background .2s ease,color .2s ease}
+@media (min-width:1181px) and (max-width:1239px) {
+  .site-header.shell { gap: 12px; }
+  .site-header .desktop-navigation a { padding-inline: 7px; }
+}
 .site-header .desktop-navigation a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
 .site-header .desktop-navigation a[aria-current="page"]{color:var(--copper);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
 .site-header .mobile-panel a[aria-current="page"]{text-decoration:none}
 .header-preferences{gap:8px}
+.header-arcade {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-right: 10px;
+  font: 700 .91rem/1.12 var(--font-display), system-ui, sans-serif;
+  letter-spacing: -.025em;
+  text-decoration: none;
+  border-radius: 9px;
+}
+.header-arcade img { flex: none; transform: rotate(-6deg); }
+.header-arcade span span { white-space: nowrap; }
+html[data-theme="dark"] .header-arcade { color: #ffca34; }
+.header-arcade:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .header-arcade img { transition: transform .22s ease; }
+  .header-arcade:is(:hover, :focus-visible) img { transform: rotate(5deg) scale(1.08); }
+}
 .site-header .language-switcher{gap:0;padding:3px;border:1px solid var(--line);border-radius:999px;font-family:var(--font-mono),monospace;font-size:.66rem}
 .site-header .language-switcher a{min-width:32px;min-height:30px;border:0;border-radius:999px;transition:background .2s ease,color .2s ease}
 .site-header .language-switcher a[aria-current="true"]{background:var(--grad-btn);color:var(--on-action);border:0;font-weight:500}
@@ -104,8 +127,21 @@ html[data-scrolled] .site-header.shell { box-shadow: 0 12px 24px -24px #0e203c66
 @media(max-width:600px){
   .site-header.shell { min-height: 0; padding-block: 10px; }
   .header-preferences{margin-top:8px;justify-content:space-between}
+  .header-arcade { margin-right: auto; }
   .theme-toggle,.header-github{width:44px;height:44px}
   .site-header .language-switcher a{min-width:44px;min-height:38px}
+}
+@media(max-width:464px), (min-width:601px) and (max-width:665px) {
+  /* The GitHub link is also available in the mobile menu. */
+  .header-github { display: none; }
+}
+@media(max-width:404px), (min-width:601px) and (max-width:760px) {
+  .header-arcade { font-size: .85rem; gap: 7px; }
+  .header-arcade span span { display: block; }
+}
+@media(max-width:365px) {
+  .site-header .language-switcher a { min-width: 34px; }
+  .header-preferences { gap: 6px; }
 }
 
 /* ---- Buttons, links, shared shapes ---- */
