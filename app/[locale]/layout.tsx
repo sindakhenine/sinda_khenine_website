@@ -1,7 +1,8 @@
 import type {Metadata} from "next";
 import "../globals.css";
 import "../aurora.css";
-import {Inter, JetBrains_Mono, Space_Grotesk} from "next/font/google";
+import {Inter, Space_Grotesk} from "next/font/google";
+import localFont from "next/font/local";
 import {NextIntlClientProvider, hasLocale} from "next-intl";
 import {setRequestLocale} from "next-intl/server";
 import {notFound} from "next/navigation";
@@ -19,7 +20,7 @@ import {createPageMetadata, identityGraph, serializeJsonLd} from "@/lib/seo";
 
 const display = Space_Grotesk({subsets: ["latin"], variable: "--font-display", display: "swap"});
 const body = Inter({subsets: ["latin"], variable: "--font-body", display: "swap"});
-const mono = JetBrains_Mono({subsets: ["latin"], variable: "--font-mono", display: "swap", weight: ["400", "500"]});
+const mono = localFont({src: "../fonts/jetbrains-mono-latin.woff2", variable: "--font-mono", display: "swap", weight: "400 500"});
 
 export const metadata: Metadata = {
   ...createPageMetadata("/", {title: siteConfig.title, description: siteConfig.description}),
