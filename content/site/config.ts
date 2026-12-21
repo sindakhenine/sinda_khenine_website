@@ -17,7 +17,7 @@ export const siteConfig = {
   founderEmail: contact.companies,
   companyUrl: "https://skatalystai.com",
   arcadeUrl: "https://games.sindakhenine.com/",
-  navigation: [["Home","/"],["About","/about"],["Projects","/projects"],["Speaking","/speaking"],["Writing","/writing"],["Book","/book"],["Resume","/resume"],["Contact","/contact"]] as const,
+  navigation: [["Home","/"],["About","/about"],["Projects","/projects"],["Speaking","/speaking"],["Writing","/writing"],["Book","/book"],["After Hours","/after-hours/the-dream"],["Resume","/resume"],["Contact","/contact"]] as const,
   social: { linkedin: social.linkedin, github: social.github, x: `https://x.com/${social.xHandle}`, xHandle: `@${social.xHandle}` },
   resumeFiles: { en: "/Sinda_Khenine_Resume.pdf", de: "/Sinda_Khenine_Lebenslauf.pdf", fr: "/Sinda_Khenine_CV.pdf" },
   speakerFiles: { en: "/Sinda_Khenine_Speaker_EN.pdf", de: "/Sinda_Khenine_Speaker_DE.pdf", fr: "/Sinda_Khenine_Speaker_FR.pdf" },

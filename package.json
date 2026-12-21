@@ -19,7 +19,8 @@
     "next-intl": "^4.14.9",
     "react": "latest",
     "react-dom": "latest",
-    "resend": "^6.17.2"
+    "resend": "^6.17.2",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "latest",

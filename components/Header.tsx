@@ -13,6 +13,7 @@ export function Header() {
   const pathname = usePathname();
   const locale = useLocale();
   const copy = useCopy();
+  if (pathname.startsWith("/after-hours/")) return null;
   const current = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
   const links = siteConfig.navigation.map(([name, href]) => <Link key={href} href={href} aria-current={current(href) ? "page" : undefined} onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}>{copy(name)}</Link>);
   return <header className="site-header shell">

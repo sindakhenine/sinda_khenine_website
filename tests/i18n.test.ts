@@ -44,8 +44,11 @@ describe("multilingual public website", () => {
     expect(metadata.title).toEqual({absolute:"Mentions légales | Sinda Khenine"});
     expect(metadata.alternates).toEqual({canonical:"https://sindakhenine.com/fr/imprint",languages:{en:"https://sindakhenine.com/imprint",de:"https://sindakhenine.com/de/imprint",fr:"https://sindakhenine.com/fr/imprint","x-default":"https://sindakhenine.com/imprint"}});
     const entries = sitemap();
-    expect(entries).toHaveLength(72);
-    expect(new Set(entries.map(entry => entry.url)).size).toBe(72);
+    expect(entries).toHaveLength(75);
+    expect(new Set(entries.map(entry => entry.url)).size).toBe(75);
+    for (const locale of ["en", "de", "fr"]) {
+      expect(entries.map(entry => entry.url)).toContain("https://sindakhenine.com" + localizedPath("/after-hours/the-dream", locale));
+    }
     for (const entry of entries) expect(Object.keys(entry.alternates!.languages!)).toEqual(["en", "de", "fr"]);
   });
 });

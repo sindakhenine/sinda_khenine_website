@@ -56,6 +56,7 @@ const featured=projects.filter(p=>p.featured);const reel=locale==="de"||locale==
     <Link href="/speaking"><span>{copy("Speaking")}</span><small>{events.length} {copy("conference talks")}</small><span aria-hidden="true">↗</span></Link>
     <Link href="/writing"><span>{copy("Writing")}</span><small>VibeKode</small><span aria-hidden="true">↗</span></Link>
     <Link href="#the-book"><span>{copy("The book")}</span><small>2027</small><span aria-hidden="true">↓</span></Link>
+    <Link href="/after-hours/the-dream" className="dream-link"><span lang="en">After Hours</span><small lang="en">The Dream</small><span aria-hidden="true">↗</span></Link>
   </nav>
   <Industry locale={locale} compact/>
   <FistbumpFeature locale={locale}/>
